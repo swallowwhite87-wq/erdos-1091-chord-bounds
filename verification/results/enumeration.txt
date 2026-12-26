@@ -1,0 +1,6 @@
+n=5: V=21, E=35, K4-free, chi=4, all edge deletions 3-colorable, cycles=336, odd=171, max=5, odd max=4
+n=7: V=29, E=49, K4-free, chi=4, all edge deletions 3-colorable, cycles=694, odd=351, max=5, odd max=4
+n=9: V=37, E=63, K4-free, chi=4, all edge deletions 3-colorable, cycles=1180, odd=595, max=5, odd max=4
+n=11: V=45, E=77, K4-free, chi=4, all edge deletions 3-colorable, cycles=1794, odd=903, max=5, odd max=4
+n=13: V=53, E=91, K4-free, chi=4, all edge deletions 3-colorable, cycles=2536, odd=1275, max=5, odd max=4
+n=15: V=61, E=105, K4-free, chi=4, all edge deletions 3-colorable, cycles=3406, odd=1711, max=5, odd max=4

@@ -1,0 +1,10 @@
+Lean (version 4.28.0, x86_64-w64-windows-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+'Wheel.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.edgeDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.asymm' depends on axioms: [propext, Quot.sound]
+'Wheel.Cycle.direct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wheel.Cycle.direct_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Wheel1091 with --fresh
+Compilation, axiom audit and fresh kernel replay passed.

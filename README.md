@@ -1,0 +1,50 @@
+# Four-critical graphs with at most four chords in every odd cycle
+
+[中文说明](README.zh-CN.md) · [Three-page note](paper/OddCycles.pdf) · [Lean proof](Wheel1091.lean) · [Reproduce the checks](verification/README.md)
+
+**Pengxiang Bai + GPT**
+
+**Research draft for review · Lean 4.28.0 · No Mathlib dependency**
+
+Start with an odd wheel and replace every spoke by a diamond and a single edge. The resulting graphs are arbitrarily large, require four colours, and become 3-colourable after deleting any edge. The maximum number of chords on a cycle depends on its parity.
+
+| For every odd rim length $n \ge 5$ | Maximum number of chords | Length of a witness |
+| --- | ---: | ---: |
+| Odd cycles | **4** | $9$ |
+| All cycles | **5** | $n+7$ (even) |
+
+![Two cycles in the same graph with rim length five. The nine-cycle on the left has four dashed chords. The twelve-cycle on the right has five.](figures/extremal-cycles.png)
+
+The two cycles use the same paths through the diamonds. Taking the long way around the rim adds one chord, the unused edge joining the two ends of the rim path. Reaching five chords forces this choice and gives even length.
+
+## Construction and scope
+
+Take a cycle on $x_0,\ldots,x_{n-1}$ and a hub $v$. At each index $i$, introduce fresh vertices $a_i,b_i,y_i$ and add the edges
+
+$$
+va_i,\quad vb_i,\quad a_i b_i,\quad a_i y_i,\quad b_i y_i,\quad y_i x_i.
+$$
+
+The graph has $4n+1$ vertices, $7n$ edges and no $K_4$. Every proper subgraph is 2-degenerate. The two maxima above are exact **within this family**.
+
+[Alexeev et al., Theorem 4.1](https://arxiv.org/abs/2604.06609) already answered the second part of [Erdős Problem #1091](https://www.erdosproblems.com/1091) negatively, with a uniform bound of 10. Our family gives $g_4(8s+5)\le 4$ for $s\ge 2$ in the notation of [Chen and Ning](https://arxiv.org/abs/2607.15501). The two constructions have different orders. We make no claim about the optimal constant across all families.
+
+## Verify locally
+
+Install the version in [lean-toolchain](lean-toolchain). From the repository root, run the following with Python 3.12 and Lean available on your path.
+
+~~~sh
+python verification/verify_lean.py
+~~~
+
+The script compiles a fresh copy, checks the reported axioms and runs `leanchecker --fresh`. The [verification guide](verification/README.md) also covers a Python-only enumeration and a separate Z3 search. The [workflow](.github/workflows/verify.yml) runs these checks on pushes and pull requests.
+
+## Review and attribution
+
+The [manuscript](paper/OddCycles.tex) is a working draft. No priority or global optimality claim is made. References to earlier constructions, especially in the literature on wheel morasses and chord bounds, are welcome in Issues. See [related work](docs/related-work.md) for the precise comparison.
+
+Pengxiang Bai set the goal of improving a bound, requested the formal and computational checks and maintains this repository. GPT, an AI system, proposed the construction, developed the arguments, produced the Lean and Python code and drafted the note. The checks use different methods. Independent human review is still welcome.
+
+**Repository maintainer** · Pengxiang Bai  
+**Citation** · [Draft and software metadata](CITATION.cff)  
+**Licensing** · [Apache-2.0](LICENSE) for code and Lean proofs · [CC BY 4.0](paper/CC-BY-4.0.txt) for the paper and figures. See [scope and attribution](LICENSING.md).

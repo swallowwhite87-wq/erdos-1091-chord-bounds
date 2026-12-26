@@ -1,0 +1,126 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,tikz}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{163445}
+\definecolor{water}{HTML}{006F69}
+\definecolor{rust}{HTML}{B44822}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ai}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.06}
+\pagestyle{myheadings}
+\markright{\normalfont\small\color{water}GRAPH THEORY\quad / \quad RESEARCH DRAFT\hspace{16mm}26 December 2026}
+\hypersetup{pdfauthor={Pengxiang Bai + GPT},pdftitle={Four-critical graphs with at most four chords in every odd cycle},pdfsubject={Research draft. CC BY 4.0.}}
+\begin{document}
+{\LARGE\bfseries\color{ink} Four-critical graphs with at most four\\[4pt] chords in every odd cycle\par}
+\medskip
+{\large\bfseries Pengxiang Bai + GPT\par}
+{\small\itshape Research draft for review. \quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+
+\textbf{Abstract.} Replacing each spoke of an odd wheel by a diamond and a link gives arbitrarily large $4$-critical graphs. Their maximum chord count is five over all cycles and four over odd cycles. The key observation is that a cycle attaining five chords must traverse the entire rim except for one edge, which forces even length.
+
+\head{1\quad The question}
+All graphs are finite, simple and undirected. A chord joins two nonconsecutive vertices of a simple cycle $C$. Write $\ch(C)$ for the number of its chords in the ambient graph. A graph is $4$-critical if it has chromatic number four and every proper subgraph admits a $3$-colouring.
+
+The second part of Erd\H{o}s Problem~\href{https://www.erdosproblems.com/1091}{\#1091} asks whether odd cycles with arbitrarily many chords are forced as the smallest non-$3$-colourable subgraph of a $4$-chromatic graph grows. Alexeev et al.\ \cite[Theorem 4.1]{A} answered this negatively with a family in which every cycle has at most ten chords. We give a different family with smaller uniform bounds.
+
+\textbf{Theorem.} \emph{For every odd $n\ge5$ there is a $K_4$-free $4$-critical graph $G_n$ of order $4n+1$ and size $7n$. Every proper subgraph is $2$-degenerate. Moreover,}
+\[
+\max_{C\text{ a cycle in }G_n}\ch(C)=5,\qquad
+\max_{C\text{ an odd cycle in }G_n}\ch(C)=4.
+\]
+
+\head{2\quad Construction}
+Take the rim $x_0 x_1\cdots x_{n-1}x_0$ and a hub $v$. At each $i$ introduce three fresh vertices $a_i,b_i,y_i$ and the six edges
+\[
+ va_i,\quad vb_i,\quad a_i b_i,\quad a_i y_i,\quad b_i y_i,\quad y_i x_i.
+\]
+The first five edges form the diamond $D_i=K_4-vy_i$ on $\{v,a_i,b_i,y_i\}$. This gives the asserted vertex and edge counts.
+
+Equivalently, perform a Haj\'os join with a fresh $K_4$ on each spoke $vx_i$ of an odd wheel. Delete the spoke and the edge $v'y_i$ of the fresh copy, identify $v'$ with $v$, and add $y_ix_i$. Since $K_4$ is an odd wheel, $G_n$ belongs to the class of wheel morasses. Aboulker et al.\ \cite[Proposition 3.8]{B} proved that every such graph is $4$-critical. The proof below also gives the stronger degeneracy property.
+\newpage
+
+\head{3\quad Proof of the theorem}
+\textbf{Colouring.} In any $3$-colouring, $a_i$ and $b_i$ have different colours. Both $v$ and $y_i$ must take the remaining colour. Thus the whole rim avoids the colour of $v$, impossible for an odd cycle. Four colours suffice. Give $v$ and all $y_i$ colour four, give $a_i,b_i$ colours one and two, and colour the rim with the first three colours.
+
+\textbf{Criticality.} Every vertex other than $v$ has degree three, and $G_n-v$ is connected. A nonempty subgraph of minimum degree at least three contains a non-hub vertex and must retain all three edges at every such vertex it contains. Propagation through $G_n-v$ forces the entire graph. Hence every proper subgraph is $2$-degenerate and is $3$-colourable by reverse greedy deletion. This also excludes $K_4$ as a subgraph.
+
+\textbf{Counting chords.} In $G_n-v$ every $x_i y_i$ is a bridge. A cycle avoiding $v$ is the rim or a triangle, both chordless. A cycle confined to one diamond has at most one chord. For any other cycle through $v$, deleting $v$ gives a simple path. Its ends lie in distinct diamonds, since leaving and returning to the same one would reuse a bridge. The path crosses just two bridges and follows a rim arc between them.
+
+Up to interchanging $a_i,b_i$, each end of the cycle is one of
+\[
+ v\,a_i\,y_i\,x_i\quad(0\text{ chords}),\qquad
+ v\,a_i\,b_i\,y_i\,x_i\quad(2\text{ chords}).
+\]
+The long end contributes $vb_i$ and $a_iy_i$. The rim contributes one chord precisely when the arc has length $n-1$, and zero otherwise. These account for every possible chord. Thus $\ch(C)\le 2+2+1=5$. Equality requires two long ends and the long rim arc, giving length $4+4+n-1=n+7$, which is even.
+
+Take adjacent rim vertices and two long ends. The long arc gives five chords. The single rim edge instead gives a $9$-cycle with four chords.\hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[scale=.93,round/.style={circle,draw=ink,fill=white,inner sep=1.6pt},line cap=round]
+\foreach \offset/\name in {0/{9-cycle},8/{12-cycle}}{
+\begin{scope}[xshift=\offset cm]
+\coordinate (v) at (0,-.3);
+\foreach \i/\sgn in {0/-1,1/1}{
+\coordinate (a\i) at (\sgn*1.8,.35);
+\coordinate (b\i) at (\sgn*.68,.83);
+\coordinate (y\i) at (\sgn*2.3,1.52);
+\coordinate (x\i) at (\sgn*2.3,2.42);
+\draw[water,very thick] (v)--(a\i)--(b\i)--(y\i)--(x\i);
+\draw[rust,thick,dashed] (v)--(b\i) (a\i)--(y\i);
+}
+\ifnum\offset=0
+\draw[water,very thick] (x0)--(x1);
+\else
+\draw[rust,thick,dashed] (x0)--(x1);
+\draw[water,very thick] (x0)--(-1.7,3.12) node[round]{} --(0,3.44) node[round]{} --(1.7,3.12) node[round]{} --(x1);
+\fi
+\foreach \i in {0,1}{
+\node[round,label=above:{\small$x_{\i}$}] at (x\i) {};
+\node[round,label=below:{\small$a_{\i}$}] at (a\i) {};
+\node[round,label=above:{\small$b_{\i}$}] at (b\i) {};
+\node[round,label=left:{\small$y_{\i}$}] at (y\i) {};
+}
+\node[round,label=below:{\small$v$}] at (v){};
+\node[ink] at (0,-1.19){\small\name};
+\end{scope}}
+\end{tikzpicture}
+
+{\small Both extremal cycles for $n=5$. Dashed edges are chords. Only the induced edges on the selected vertices are shown.}
+\end{center}
+\newpage
+
+\head{4\quad Scope of the bound}
+Following Chen and Ning \cite[Conjecture 1.3]{C}, let $g_4(N)$ be the minimum, over $4$-critical graphs of order $N$, of the maximum number of chords on an odd cycle. Taking $n=2s+1$ in the theorem gives
+\[
+     g_4(8s+5)\le 4\qquad(s\ge2).
+\]
+The orders $20m+31$ in \cite{A} are $3$ or $7$ modulo eight. The two families therefore establish bounds on different subsequences. For any prescribed $r$, taking $4n+1>r$ ensures that every subgraph on at most $r$ vertices admits a $3$-colouring. The sharpness assertions above concern only the displayed family.
+
+\head{5\quad Machine verification}
+The companion file \texttt{Wheel1091.lean} uses Lean 4.28.0 with only \texttt{Init}. It defines the vertex type, a single orientation for each edge, and the symmetric adjacency relation. A cycle of length $m\ge3$ is an injective map from the cyclic indices $\{0,\ldots,m-1\}$ to vertices preserving consecutive adjacency, including the closing edge.
+
+The formal proof uses an alternative count. Let $S$ be the set of vertices on the cycle. Each branch meeting $S$ away from the hub and rim must use a hub edge of the cycle unless the cycle stays inside the branch. Indeed, a crossing in each direction is necessary, and the only other exit is a single bridge in $G_n-v$. Thus at most two branches contribute.
+
+For $v\in S$, each active branch contributes at most three more induced edges than its number of selected non-hub, non-rim vertices. The rim contributes at most as many edges as selected rim vertices. Subtracting one for the hub gives at most five chords. Equality forces two full branches and the full rim, giving $n+7$ vertices. The file separately checks the case $v\notin S$.
+
+In \texttt{Wheel.Cycle.direct\_eq}, counting chords directly gives $|E(G_n[S])|-|S|$. Theorems \texttt{Wheel.main} and \texttt{Wheel.unbounded} establish the claims and unbounded order.
+
+{\small\textbf{Contributions.} Pengxiang Bai set the goal of improving a bound, requested formal and computational checks, and maintains the repository. GPT, an AI system, proposed the construction, developed the proofs, wrote the code and drafted this note. Independent human review is invited. No priority claim is made.}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{A} B. Alexeev, M. Putterman, M. Sawhney, M. Sellke and G. Valiant.
+\emph{Short proofs in combinatorics, probability and number theory II}. \ai{2604.06609} (2026).
+\bibitem{B} P. Aboulker, N. Brettell, F. Havet, D. Marx and N. Trotignon.
+\emph{Colouring graphs with constraints on connectivity}. \ai{1505.01616} (2015).
+\bibitem{C} X. Chen and B. Ning.
+\emph{Cycle lengths and chords under chromatic and degree constraints}. \ai{2607.15501} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
