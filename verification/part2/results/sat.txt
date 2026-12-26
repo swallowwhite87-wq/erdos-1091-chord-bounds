@@ -1,0 +1,8 @@
+n=6, cap=1: UNSAT; cuts=[1, 1, 0]; seconds=0.00
+n=8, cap=2: UNSAT; cuts=[46, 91, 0]; seconds=0.02
+n=9, cap=5: UNSAT; cuts=[269, 2997, 9]; seconds=1.74
+n=7, cap=3: UNSAT; cuts=[14, 14, 0]; seconds=0.00
+FOUND 8 cap 3 [(0, 1), (0, 2), (0, 3), (1, 2), (1, 4), (1, 5), (2, 4), (2, 5), (3, 6), (3, 7), (4, 6), (5, 7), (6, 7)]
+n=9, cap=3: UNSAT; cuts=[243, 873, 0]; seconds=0.29
+n=10, cap=3: UNSAT; cuts=[784, 6103, 0]; seconds=3.74
+n=11, cap=3: UNSAT; cuts=[2640, 34924, 19]; seconds=44.11

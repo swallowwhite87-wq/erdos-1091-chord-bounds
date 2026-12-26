@@ -1,6 +1,8 @@
 # Reproducing the checks
 
-Run the commands below at the repository root. The general result is proved in Lean. The Python checks exercise six small graphs by two different methods.
+**Part II** · See [the classification checks](part2/README.md). Its Lean formalisation is planned for a future update. The Lean commands below cover **Part I only**.
+
+Run the commands below at the repository root. The Part I construction for odd rim lengths of at least five is proved in Lean. The Python checks exercise six small graphs by two different methods.
 
 ## 1. Lean proof
 
@@ -60,6 +62,6 @@ The [solver](solver.py) builds a wheel and performs Hajós joins with copies of 
 
 An unknown answer or timeout fails the check. [Reference solver output](results/solver.txt)
 
-## 4. Paper
+## 4. Combined paper
 
-Run `pdflatex -halt-on-error OddCycles.tex` twice inside [paper](../paper). The figures in the paper are drawn with TikZ. The [workflow](../.github/workflows/verify.yml) checks Lean and both finite methods. It does not build the paper.
+Run `pdflatex -halt-on-error OddCycles.tex` twice inside [paper](../paper). The figures in the paper are drawn with TikZ. The [workflow](../.github/workflows/verify.yml) checks Part I in Lean and runs the finite tests for both parts. It does not build the paper.

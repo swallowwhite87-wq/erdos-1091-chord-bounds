@@ -17,6 +17,10 @@ The first orders are congruent to 3 or 7 modulo 8. The second are congruent to 5
 
 In [Chen and Ning, §1](https://arxiv.org/pdf/2607.15501#page=3), $g_4(N)$ is the minimum over 4-critical graphs of order $N$ of the maximum chord count on an odd cycle. The examples give $g_4(8s+5)\le 4$. Proposition 1.13 in the same paper guarantees a cycle with at least four chords under its hypotheses, but the cycle may be even.
 
+## The restriction in Part II
+
+Theorem 2 applies only to graphs of order at least 11 with at most one vertex of degree four or more. It gives a lower bound of four for the maximum chord count on odd cycles within this class and identifies every equality case. The function $g_4$ takes a minimum over all 4-critical graphs at a given order, including graphs outside this class. The theorem therefore does not yield the corresponding unrestricted lower bound.
+
 ## Review status
 
 The manuscript is a draft. The family-specific equalities follow from explicit witnesses. Establishing the best uniform constant over every possible family, or priority for this application of Hajós joins, would require further work. We welcome references, including earlier work using the terms *diagonals*, *wheel morasses*, or *critical graphs with one high vertex*.

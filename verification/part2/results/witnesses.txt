@@ -1,0 +1,7 @@
+N=6: 4-critical; even max=4; odd max=2
+N=7: 4-critical; even max=2; odd max=4
+N=8: 4-critical; even max=5; odd max=3
+N=9: 4-critical; even max=4; odd max=6
+N=10: 4-critical; even max=6; odd max=4
+N=11: 4-critical; even max=5; odd max=4
+N=12: 4-critical; even max=6; odd max=7

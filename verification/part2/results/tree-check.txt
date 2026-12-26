@@ -1,0 +1,13 @@
+N=11: labelled layouts modulo local dihedral symmetries=3, odd maximum 4=0, odd maximum >4=3
+N=12: labelled layouts modulo local dihedral symmetries=5, odd maximum 4=0, odd maximum >4=5
+N=13: labelled layouts modulo local dihedral symmetries=6, odd maximum 4=1, odd maximum >4=5
+N=14: labelled layouts modulo local dihedral symmetries=11, odd maximum 4=0, odd maximum >4=11
+N=15: labelled layouts modulo local dihedral symmetries=20, odd maximum 4=0, odd maximum >4=20
+N=16: labelled layouts modulo local dihedral symmetries=23, odd maximum 4=0, odd maximum >4=23
+N=17: labelled layouts modulo local dihedral symmetries=66, odd maximum 4=0, odd maximum >4=66
+N=18: labelled layouts modulo local dihedral symmetries=67, odd maximum 4=0, odd maximum >4=67
+N=19: labelled layouts modulo local dihedral symmetries=186, odd maximum 4=0, odd maximum >4=186
+N=20: labelled layouts modulo local dihedral symmetries=261, odd maximum 4=0, odd maximum >4=261
+N=21: labelled layouts modulo local dihedral symmetries=504, odd maximum 4=12, odd maximum >4=492
+N=22: labelled layouts modulo local dihedral symmetries=967, odd maximum 4=0, odd maximum >4=967
+N=23: labelled layouts modulo local dihedral symmetries=1612, odd maximum 4=0, odd maximum >4=1612
