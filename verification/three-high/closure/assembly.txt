@@ -1,0 +1,5 @@
+All eleven sorted component tables match the manifest.
+mask 7: 13 representatives, 0 comparisons, 0 passed, 0 rejected
+mask 3: 55 representatives, 161 comparisons, 22 passed, 139 rejected
+mask 1: 223 representatives, 4436 comparisons, 174 passed, 4262 rejected
+mask 0: 900 representatives, 245998 comparisons, 872 passed, 245126 rejected

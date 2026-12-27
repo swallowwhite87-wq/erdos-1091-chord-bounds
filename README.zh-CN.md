@@ -1,61 +1,42 @@
-# 每个奇圈至多含四条弦的 4-临界图
+# 高点数受限的 4-临界图中的奇圈弦数
 
-[English](README.md) · [两部分合并稿 · PDF](paper/OddCycles.pdf) · [第一部分中文证明](docs/proof.zh-CN.md) · [第一部分 Lean 源码](Wheel1091.lean)
+[英文论文](paper/OddCycles.pdf) · [LaTeX 源码](paper/OddCycles.tex) · [English](README.md) · [复现说明](verification/README.md)
 
-**Pengxiang Bai + GPT**
+Pengxiang Bai + GPT · 2026 年 12 月 28 日 · 研究草稿
 
-供同行复核的研究草稿 · 2026 年 12 月 27 日
+记 $M(G)$ 为一个奇圈最多能有多少条弦，$S$ 为所有度数至少为 4 的顶点组成的集合。图是 4-临界的，指它需要四种颜色，而每个真子图均可三染。
 
-| 部分 | 结果 | 验证进度 |
+**如果高点数有统一上界，那么对阶数无界的图族，奇圈弦数的最佳统一上界是 4。** 一边是只有一个高点的菱形扩张族，另一边是固定高点数时的阶数上界。高点数可以随阶数增长时，能否让每个奇圈至多有三条弦，本文仍未解决。
+
+## 四个结果
+
+| 定理 | 结论 | 中文证明与计算记录 |
 | --- | --- | --- |
-| 第一部分 · 第 1–2 页 | 构造奇圈至多有四条弦的任意大图族 | 奇数外圈长度 $n\ge5$ 时已通过 [Lean 4.28.0](Wheel1091.lean) |
-| 第二部分 · 第 3–5 页 | 至多一个高度数顶点时的下界及等号分类 | 已写出数学证明并做[有限计算检查](verification/part2/README.zh-CN.md)。**后续版本计划补充 Lean 形式化证明。** |
+| 1.1 | 对奇数 $n\ge3$，将奇轮每条辐条替换为一个菱形和一条边，得到 $4n+1$ 阶图。奇圈最多 4 条弦，全部圈最多 5 条弦。 | [构造](docs/proof.zh-CN.md) · [枚举](verification/results/enumeration.txt) · [Z3](verification/results/solver.txt) |
+| 1.2 | 至少 11 阶且至多一个高点时，$M(G)\ge4$，等号恰由上述图族达到。 | [分类](docs/classification.zh-CN.md) · [圈树核验](verification/part2/README.zh-CN.md) |
+| 1.3 | 至多三个高点且 $M(G)\le3$ 时，只有 $K_4$、五边形轮和八阶图 $J$。因此从 9 阶起，三弦候选至少有四个高点。 | [端块引理](verification/two-high-sharp/end-blocks.md) · [两高点](verification/two-high-sharp/proof.zh-CN.md) · [三高点成三角形](verification/three-high/triangle.zh-CN.md) · [三高点一般情形](verification/three-high/closure/README.zh-CN.md) |
+| 1.4 | 对任意整数 $h\ge1$，若高点至多 $h$ 个且 $M(G)\le3$，则 $N\le 2^{200h^2}$。 | [基本有限性](verification/fixed-high/fixed-high.zh-CN.md) · [分叉计数](verification/fixed-high/quantitative.zh-CN.md) · [18 区间证明](verification/fixed-high/routing18.zh-CN.md) |
 
-## 第一部分 · 奇轮的菱形扩张
+八阶图 $J$ 由一条边 $uv$、一个三角形 $y_1y_2y_3$ 和三个新顶点组成。第 $i$ 个新顶点的邻居恰为 $u,v,y_i$。它的最大奇圈弦数是 3。
 
-从一个奇轮图出发，把每根辐条替换为一个菱形和一条连接边。得到的图可以任意大，需要四种颜色才能正确染色，删除任意一条边后就能用三种颜色染好。
+## 如何审查
 
-| 外圈长度为任意奇数 $n\ge 5$ | 最大弦数 | 达到最大值的圈长 |
-| --- | ---: | ---: |
-| 只看奇圈 | **4** | $9$ |
-| 考虑所有圈 | **5** | $n+7$，必为偶数 |
+- **固定高点数的结论**可以直接读论文第 3、7–9 节。第 8 节单独给出有限性，第 9 节再用分叉编码得到显式上界。这条证明不依赖两高点分类或三高点搜索。
+- **三高点的一般情形**依赖计算。11 组部件表全都达到闭包，最大停止层 46 表示生成权重。另一个 Python 解码和搜圈程序逐一核对了拼接阶段 250,595 次判定，全部一致。两套程序共用候选表和拼接逻辑，生成规则与剪枝仍需独立审查。[搜索记录](verification/three-high/closure/results.txt) · [交叉检查](verification/three-high/closure/crosscheck.txt) · [拼接复核](verification/three-high/closure/assembly.txt)
+- **原有 Lean 文件**只覆盖定理 1.1 中奇数 $n\ge5$ 的构造。三角形外圈已用枚举和 Z3 检查。后续结果没有 Lean 形式化。
+- 中文笔记保留了推导过程和各自的局部编号。统一符号、定理编号和适用条件以合并论文为准。
 
-![外圈为五边形的同一张图。左侧九边形有四条弦，右侧十二边形有五条弦。](figures/extremal-cycles.png)
+## 复现
 
-沿绿色实线绕一圈。虚线的两个端点都在圈上，但绕圈时没有走过这条边，这种边就是弦。左右两条路线穿过相同的菱形。右图沿外圈绕远路，多出一条弦，恰好是左图走过的那条短边。
-
-### 结论的范围
-
-这个图族的每张图都有 $4n+1$ 个顶点、$7n$ 条边，不含四阶完全图，每个真子图都是 2-退化的。上表的两个最大值在**本图族内**都能取到。
-
-[Alexeev 等的定理 4.1](https://arxiv.org/abs/2604.06609) 已经否定了 [Erdős 第 1091 题](https://www.erdosproblems.com/1091)的第二问，给出了 10 的统一上界。本构造按 [Chen 和 Ning 的记号](https://arxiv.org/abs/2607.15501) 得到 $g_4(8s+5)\le 4$，其中 $s\ge 2$。两族图的顶点数落在不同子序列上。这里没有断言结果首创或常数在所有图族中最优。
-
-## 第二部分 · 什么时候四条弦不可避免？
-
-称度数至少为 4 的点为高度数顶点。记 $M(G)$ 为图 $G$ 中所有奇圈的最大弦数。
-
-**定理 2**　如果 4-临界图 $G$ 至少有 11 个顶点，且至多有一个高度数顶点，那么 $M(G)\ge4$。等号成立当且仅当它是第一部分的奇轮菱形扩张图，这里还允许外圈是三角形（$n=3$）。因此，取等图有 $4n+1$ 个顶点，每个可取阶数上的取等图在同构意义下唯一。
-
-证明先删去中心，把剩余的图归约成一棵由奇圈构成的树。两片叶子迫使一个奇圈至少有四条弦。若最大值恰为四，树只能是星形，叶子全是三角形，中心圈每个顶点都接一条桥。
-
-因此若希望构造任意大的 4-临界图，使每个奇圈至多有三条弦，至少 11 阶的成员必须有两个或更多高度数顶点。这个一般情形在本文中仍未解决。
-
-[完整中文证明](docs/classification.zh-CN.md) · [复现计算](verification/part2/README.zh-CN.md) · [补充的局部障碍](docs/obstruction.zh-CN.md)
-
-## 本地复现
-
-准备 Python 3.12 和 [指定版本的 Lean](lean-toolchain)，在仓库根目录运行以下命令。
+在仓库根目录使用 Python 3.12。闭包计算需要 C 编译器，Windows 支持 Zig 或 MinGW GCC。不要关闭 Python 断言。
 
 ~~~sh
-python verification/verify_lean.py
+python -m pip install -r verification/requirements.txt
+python -B verification/check.py all
 ~~~
 
-这条命令只检查第一部分。脚本在临时目录中编译，核对公理依赖，再由 Lean 内核从空环境重放声明。[复现说明](verification/README.md)还列出了枚举与 Z3 求解两套有限检查，便于交叉核对。[相关文献](docs/related-work.md)列出了与已有工作的关系。
+只复算三高点闭包时，将最后的 all 换成 closure。只检查固定高点数的局部构造时，换成 fixed 即可，这组检查只用 Python 标准库。论文可在 paper 目录用 pdfLaTeX 连续编译三次。
 
-## 贡献与许可
+## 署名与范围
 
-Pengxiang Bai 提出了改进已有界的研究目标，要求进行形式化和计算复核，并维护本仓库。GPT 作为 AI 系统提出了构造，推导了证明，编写了 Lean 与 Python 代码，并起草了论文。第二部分的下界、等号分类和三角形外圈情形尚未通过 Lean 验证。欢迎通过 Issues 指出证明问题、形式化定义偏差，或提供更早的等价结果。
-
-**仓库维护者** · Pengxiang Bai  
-**论文署名** · Pengxiang Bai + GPT，见[引用信息](CITATION.cff)  
-**许可** · Lean 证明及代码采用 [Apache-2.0](LICENSE)，论文和图采用 [CC BY 4.0](paper/CC-BY-4.0.txt)。详见[许可范围](LICENSING.md)。
+Pengxiang Bai 提出研究方向和验证要求并维护仓库。GPT 为 AI 系统，提出构造、推导论证、撰写文稿并编写程序。本稿尚待独立审阅，不主张首创或不受限制时的最优性。[相关工作](docs/related-work.md) · [引用信息](CITATION.cff) · [许可范围](LICENSING.md)

@@ -18,3 +18,10 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+verification/three-high/closure/run/
+verification/three-high/closure/kernel.dll
+verification/three-high/closure/kernel.lib
+verification/three-high/closure/kernel.pdb
+verification/three-high/closure/kernel.so
+verification/three-high/closure/kernel.exp

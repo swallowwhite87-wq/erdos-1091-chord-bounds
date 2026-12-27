@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "The research draft credits Pengxiang Bai + GPT. GPT is an AI system. When referring to the code, also identify the exact commit."
-title: "Four-critical graphs with at most four chords in every odd cycle: Lean proof and verification code"
+title: "Chords of odd cycles in 4-critical graphs with few high vertices: verification software"
 type: software
 authors:
   - family-names: Bai
@@ -14,7 +14,7 @@ keywords:
   - Lean 4
 preferred-citation:
   type: unpublished
-  title: "Four-critical graphs with at most four chords in every odd cycle"
+  title: "Chords of odd cycles in 4-critical graphs with few high vertices"
   authors:
     - family-names: Bai
       given-names: Pengxiang
@@ -22,4 +22,4 @@ preferred-citation:
   year: 2026
   month: 12
   license: CC-BY-4.0
-  notes: "Two-part research draft dated 27 December 2026. The Lean proof covers Part I only. GPT denotes the AI system. See paper/OddCycles.pdf for contributions."
+  notes: "Research draft dated 28 December 2026. GPT denotes an AI system. The three-high exclusion uses computation. The existing Lean proof covers Theorem 1.1 for odd rim lengths of at least five."

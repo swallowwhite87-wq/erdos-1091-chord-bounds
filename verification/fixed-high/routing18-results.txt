@@ -1,0 +1,7 @@
+aligned 2
+boundary pairs 5645
+direct contradiction 1
+flips 1826
+max helpers 4
+templates 170
+with helpers 4545

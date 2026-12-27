@@ -1,10 +1,12 @@
 # Licences and attribution
 
-| Material | Terms |
+The licensing split follows the [previous version](https://github.com/swallowwhite87-wq/erdos-1091-chord-bounds/tree/7f85df73399caa66c27d2ae44422ca98377cda01).
+
+| Material | Licence |
 | --- | --- |
-| `Wheel1091.lean`, `lean-toolchain`, workflow files, Python scripts, dependency list and verification logs | [Apache License 2.0](LICENSE) |
-| Article, including its LaTeX source, TikZ drawings and PDF, both Chinese proof chapters and the supplementary mathematical note in `docs/`, and the original diagrams in `figures/` | [Creative Commons Attribution 4.0 International](paper/CC-BY-4.0.txt) |
+| Python and C source, original Lean proof, toolchain specification, workflow, dependency lists, verification logs and manifests | [Apache-2.0](LICENSE) |
+| Manuscript in PDF and LaTeX, original figures, mathematical exposition and accompanying Markdown notes | [CC BY 4.0](paper/CC-BY-4.0.txt) |
 
-For the article or figures, please credit Pengxiang Bai + GPT for the draft *Four-critical graphs with at most four chords in every odd cycle* (27 December 2026), link to the source version and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and identify modifications. GPT denotes the AI system. Pengxiang Bai is the repository maintainer.
+Please credit Pengxiang Bai + GPT for *Chords of odd cycles in 4-critical graphs with few high vertices* (28 December 2026), link to the version used and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and identify modifications. GPT denotes an AI system. This edition extends and revises the two-part manuscript of 27 December 2026.
 
-These terms apply to material in this project where rights exist and can be granted. Linked papers, referenced projects, the licence texts themselves and third-party tools remain subject to their own terms. The repository does not claim ownership of mathematical facts. Other explanatory material has no separate licence grant.
+These terms apply where rights exist and can be granted. Third-party references, libraries, licence texts and tools retain their own terms. No ownership of mathematical facts is asserted.

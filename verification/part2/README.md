@@ -2,13 +2,13 @@
 
 [Paper](../../paper/OddCycles.pdf) · [中文计算记录与图例](README.zh-CN.md) · [Part I verification](../README.md)
 
-Theorem 2 is proved in the manuscript under the hypothesis of **at most one vertex of degree at least four** and order at least 11. Its Lean formalisation is planned for a future update. These experiments have different scopes.
+Theorem 1.2 is proved in the manuscript under the hypothesis of **at most one vertex of degree at least four** and order at least 11. The existing Lean file covers the construction for odd rims of length at least five only. These experiments have different scopes.
 
 ## Cycle trees
 
 After deleting a hub and reducing the graph to a tree of odd cycles, [cycle_trees.py](cycle_trees.py) generates tree shapes, assigns odd cycle lengths and places bridge ends in distinct positions. It factors out rotations and local reflections. Some isomorphic layouts remain. NetworkX enumerates simple cycles until a witness exceeding four chords is found, or all odd cycles have been checked.
 
-For orders 11 through 23, all [3,731 layouts](results/tree-check.txt) agreed with the classification. Equality occurred at orders 13 and 21. This checks the prediction **after** the tree reduction. The proof that every graph in the theorem reduces to such a tree is in Section 4 of the paper.
+For orders 11 through 23, all [3,731 layouts](results/tree-check.txt) agreed with the classification. Equality occurred at orders 13 and 21. This checks the prediction **after** the tree reduction. The proof that every graph in the theorem reduces to such a tree is in Sections 3 and 4 of the paper.
 
 ## Small graphs without a high-vertex restriction
 
@@ -26,7 +26,7 @@ At each tabulated order a cap of one less than the displayed value returned [UNS
 
 ## Reproduce with Python 3.12
 
-Run inside this directory in a fresh virtual environment. Leave assertions enabled. The final command also includes positive and redundant tests at orders 8 and 9. Timings vary.
+Run inside this directory in a fresh virtual environment. Leave assertions enabled. Timings vary.
 
 ~~~sh
 python -m pip install -r requirements.txt
@@ -35,7 +35,7 @@ python verify_small.py
 python search.py --cap 1 6
 python search.py --cap 2 8
 python search.py --cap 5 9
-python search.py --cap 3 7 8 9 10 11
+python search.py --cap 3 7 10 11
 ~~~
 
 The [workflow](../../.github/workflows/verify.yml) compares the two deterministic output files and repeats the six lower-bound queries. Larger orders can require substantially more computation.

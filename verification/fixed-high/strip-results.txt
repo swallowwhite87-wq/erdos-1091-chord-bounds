@@ -1,0 +1,8 @@
+aligned strips 13
+boundary tests 2421
+contact flips 633
+direct 97
+double gain 39
+three or more active 110
+twin-free one-leaf cells 2
+word templates 248

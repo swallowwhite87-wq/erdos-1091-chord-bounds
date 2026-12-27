@@ -1,0 +1,5 @@
+b=1 r=18: 18 avoiding words, maximum length 17
+b=2 r=2: 16 avoiding words, maximum length 3
+b=2 r=3: 379 avoiding words, maximum length 8
+b=3 r=2: 5138 avoiding words, maximum length 7
+250 rooted trees, 99335 decoded endpoints, maximum regular bit count 20

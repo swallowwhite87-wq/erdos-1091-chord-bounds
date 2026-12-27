@@ -1,56 +1,136 @@
-\documentclass[12pt,a4paper]{article}
-\usepackage[margin=26mm,headheight=15pt]{geometry}
+\documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,tikz}
-\usepackage[colorlinks=true,allcolors=teal]{hyperref}
-\definecolor{ink}{HTML}{163445}
-\definecolor{water}{HTML}{006F69}
-\definecolor{rust}{HTML}{B44822}
-\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\usepackage{lmodern,amssymb,amsmath,tikz}
+\usepackage[a4paper,textwidth=143mm,textheight=222mm,centering,headheight=14pt]{geometry}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={Chords of odd cycles in 4-critical graphs with few high vertices},
+ pdfauthor={Pengxiang Bai + GPT},pdfsubject={Research draft in graph theory}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\ch}{\operatorname{ch}}
 \newcommand{\ai}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\linespread{1.06}
-\pagestyle{myheadings}
-\markright{\normalfont\small\color{water}GRAPH THEORY\quad / \quad RESEARCH DRAFT\hspace{16mm}27 December 2026}
-\hypersetup{pdfauthor={Pengxiang Bai + GPT},pdftitle={Four-critical graphs with at most four chords in every odd cycle},pdfsubject={Research draft. CC BY 4.0.}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mx}{M}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1.}\enspace}
+\newcommand{\paircount}{\binom{h}{2}}
+\setlength{\emergencystretch}{1.3em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\title[Chords of odd cycles in 4-critical graphs]{Chords of odd cycles in $4$-critical graphs\\ with few high vertices}
+\author[Pengxiang Bai + GPT]{Pengxiang Bai \textup{+} GPT}
+\date{28 December 2026}
+\keywords{Critical graph, odd cycle, chord, graph colouring, Gallai tree}
+\thanks{Research draft. GPT denotes an AI system. The contributions and scope of the computational arguments are specified in Section~\ref{sec:checks}.}
 \begin{document}
-{\LARGE\bfseries\color{ink} Four-critical graphs with at most four\\[4pt] chords in every odd cycle\par}
-\medskip
-{\large\bfseries Pengxiang Bai + GPT\par}
-{\small\itshape Two-part research draft for review. \quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{abstract}
+Let $M(G)$ be the maximum number of chords of an odd cycle of $G$.
+We construct arbitrarily large $4$-critical graphs with $M(G)=4$ and
+only one vertex of degree at least four. We characterise equality in the
+one-vertex case for graphs of order at least eleven. Conversely, if a
+$4$-critical graph has at most $h$ vertices of degree at least four and
+$M(G)\le 3$, we obtain the order bound $2^{200h^2}$ for $h\ge1$.
+For $h\le3$ the only examples are $K_4$, the wheel on a pentagonal rim
+and an eight-vertex graph. The exclusion of exactly three high vertices
+uses a finite computation. The general order bound is independent of it.
+\end{abstract}
+\maketitle
 
-\textbf{Abstract.} We construct arbitrarily large $4$-critical graphs in which the maximum number of chords is five on cycles and four on odd cycles. Conversely, among $4$-critical graphs of order at least $11$ with at most one vertex of degree at least four, the odd-cycle maximum is at least four. We characterise equality in this class.
-
-\head{Part I\quad A construction with four chords on odd cycles}
-\head{1\quad The question and the first bound}
-All graphs are finite, simple and undirected. A chord joins two nonconsecutive vertices of a simple cycle $C$. Write $\ch(C)$ for the number of its chords in the ambient graph. A graph is $4$-critical if it has chromatic number four and every proper subgraph admits a $3$-colouring.
-
-The second part of Erd\H{o}s Problem~\href{https://www.erdosproblems.com/1091}{\#1091} asks whether odd cycles with arbitrarily many chords are forced as the smallest non-$3$-colourable subgraph of a $4$-chromatic graph grows. Alexeev et al.\ \cite[Theorem 4.1]{A} answered this negatively with a family in which every cycle has at most ten chords. Our family has a smaller uniform bound on a different sequence of orders.
-
-\textbf{Theorem 1.} \emph{For every odd $n\ge5$ there is a $K_4$-free $4$-critical graph $G_n$ of order $4n+1$ and size $7n$. Every proper subgraph is $2$-degenerate. Moreover,}
+\section{Introduction}
+All graphs are finite, simple and undirected. A graph is \emph{$4$-critical}
+if it has chromatic number four and every proper subgraph is $3$-colourable.
+A vertex is \emph{high} if its degree is at least four. Write $S=S(G)$
+for the set of high vertices and call the other vertices \emph{low}.
+For a simple cycle $C$ let
 \[
-\max_{C\text{ a cycle in }G_n}\ch(C)=5,\qquad
-\max_{C\text{ an odd cycle in }G_n}\ch(C)=4.
+ \ch_G(C)=|E(G[V(C)])|-|V(C)|,\qquad
+ M(G)=\max_{C\ \mathrm{odd}}\ch_G(C).
 \]
+Thus every edge between nonconsecutive vertices of $C$ counts once.
+We omit the subscript when the graph is clear.
 
-\head{2\quad Construction}
+The second part of Erd\H{o}s Problem~\href{https://www.erdosproblems.com/1091}{\#1091}
+asks whether $M(G)$ must tend to infinity with the order of a $4$-critical
+graph. This formulation follows by passing to an inclusion-minimal
+non-$3$-colourable subgraph of a $4$-chromatic graph. Alexeev, Putterman,
+Sawhney, Sellke and Valiant~\cite[Theorem~4.1]{alex} answered the question
+negatively by bounding the number of chords of \emph{every} cycle by ten
+along an infinite family. We ask how small the uniform bound on odd cycles
+can be when $|S|$ stays bounded.
+
+For odd $n\ge3$, let $G_n$ be the graph obtained from an odd wheel by
+replacing each spoke by a diamond followed by an edge, as specified in
+Section~\ref{sec:wheel}. Write $W_n$ for the unmodified wheel with rim length $n$.
+\begin{theorem}\label{th:wheel}
+The graph $G_n$ is $4$-critical, has $4n+1$ vertices, $7n$ edges and one
+high vertex. Every proper subgraph is $2$-degenerate. Moreover
+\[
+ M(G_n)=4,\qquad \max_{C\ \mathrm{a\ cycle}}\ch_{G_n}(C)=5 .
+\]
+\end{theorem}
+In the notation of Chen and Ning~\cite{chen}, $g_4(N)$ is the minimum
+of $M(G)$ over $4$-critical graphs of order $N$ whenever these exist.
+Theorem~\ref{th:wheel} gives $g_4(8s+5)\le4$ for $s\ge1$ by taking
+$n=2s+1$. This upper bound concerns a subsequence of the orders.
+\begin{theorem}\label{th:one}
+If $G$ is $4$-critical, $|V(G)|\ge11$ and $|S|\le1$, then $M(G)\ge4$.
+Equality holds precisely for the graphs $G_n$ with $n\ge3$ odd.
+\end{theorem}
+
+Let $J$ consist of an edge $uv$, a triangle $y_1y_2y_3$ and three
+further vertices $z_i$ with neighbourhoods $\{u,v,y_i\}$, $1\le i\le3$.
+\begin{theorem}\label{th:small}
+Up to isomorphism, the $4$-critical graphs with $|S|\le3$ and $M(G)\le3$
+are $K_4,W_5$ and $J$. Their values of $M$ are $0,2$ and $3$, respectively.
+\end{theorem}
+The cases $|S|\le2$ have direct proofs. For $|S|=3$ we reduce the
+problem to a finite set of recursively generated components and check
+all compatible assemblies in Section~\ref{sec:three}. In particular every
+example of order at least nine with $M(G)\le3$ has at least four high
+vertices.
+
+\begin{theorem}\label{th:bound}
+Let $h\ge1$ be an integer. If $G$ is $4$-critical with $|S|\le h$
+and $M(G)\le3$, then
+\[
+ |V(G)|\le 2^{200h^2}.
+\]
+\end{theorem}
+Consequently four is the least uniform upper bound attainable on odd
+cycles by an unbounded family with bounded $|S|$. For $N=|V(G)|>4$
+and $M(G)\le3$ one has $|S|\ge\sqrt{(\log_2 N)/200}$. The existence of
+arbitrarily large examples when $|S|$ may grow remains open here.
+
+The proof of Theorem~\ref{th:bound} uses only the common structural
+lemmas of Section~\ref{sec:low} and the arguments of
+Sections~\ref{sec:control}--\ref{sec:count}. Two obstacles arise in
+bounding a tree of low vertices. A long path might meet a high vertex
+many times without an odd closure, and the tree might branch often.
+We deal with the first by comparing the parities of paths inside and
+outside a repeated segment. For the second we encode a root-to-vertex
+path using the changes in the available contacts with $S$.
+
+\section{Diamond expansions of wheels}\label{sec:wheel}
+
 Take the rim $x_0 x_1\cdots x_{n-1}x_0$ and a hub $v$. At each $i$ introduce three fresh vertices $a_i,b_i,y_i$ and the six edges
 \[
  va_i,\quad vb_i,\quad a_i b_i,\quad a_i y_i,\quad b_i y_i,\quad y_i x_i.
 \]
-The first five edges form the diamond $D_i=K_4-vy_i$ on $\{v,a_i,b_i,y_i\}$. This gives the asserted vertex and edge counts.
+The first five edges form the diamond $D_i=K_4-vy_i$ on $\{v,a_i,b_i,y_i\}$. This gives the graph $G_n$ and the stated vertex and edge counts.
 
-Equivalently, perform a Haj\'os join with a fresh $K_4$ on each spoke $vx_i$ of an odd wheel. Delete the spoke and the edge $v'y_i$ of the fresh copy, identify $v'$ with $v$, and add $y_ix_i$. Since $K_4$ is an odd wheel, $G_n$ belongs to the class of wheel morasses. Aboulker et al.\ \cite[Proposition 3.8]{B} proved that every such graph is $4$-critical. The argument below also proves the degeneracy assertion.
-\newpage
+Equivalently, perform a Haj\'os join with a fresh $K_4$ on each spoke $vx_i$ of an odd wheel. Delete the spoke and the edge $v'y_i$ of the fresh copy, identify $v'$ with $v$, and add $y_ix_i$. Since $K_4$ is an odd wheel, $G_n$ belongs to the class of wheel morasses. Aboulker et al.\ \cite[Proposition 3.8(i)]{B} proved that every such graph is $4$-critical. The argument below also proves the degeneracy assertion.
 
-\head{3\quad Proof of Theorem 1}
-\textbf{Colouring.} In any $3$-colouring, $a_i$ and $b_i$ have different colours. Both $v$ and $y_i$ must take the remaining colour. Thus the whole rim avoids the colour of $v$, impossible for an odd cycle. Four colours suffice. Give $v$ and all $y_i$ colour four, give $a_i,b_i$ colours one and two, and colour the rim with the first three colours.
+\begin{proof}[Proof of Theorem~\ref{th:wheel}]
 
-\textbf{Criticality.} Every vertex other than $v$ has degree three, and $G_n-v$ is connected. A nonempty subgraph of minimum degree at least three contains a non-hub vertex and must retain all three edges at every such vertex it contains. Propagation through $G_n-v$ forces the entire graph. Hence every proper subgraph is $2$-degenerate and is $3$-colourable by reverse greedy deletion. This also excludes $K_4$ as a subgraph.
+\emph{Colouring.} In any $3$-colouring, $a_i$ and $b_i$ have different colours. Both $v$ and $y_i$ must take the remaining colour. Thus the whole rim avoids the colour of $v$, impossible for an odd cycle. Four colours suffice. Give $v$ and all $y_i$ colour four, give $a_i,b_i$ colours one and two, and colour the rim with the first three colours.
 
-\textbf{Counting chords.} In $G_n-v$ every $x_i y_i$ is a bridge. A cycle avoiding $v$ is the rim or a triangle, both chordless. A cycle confined to one diamond has at most one chord. For any other cycle through $v$, deleting $v$ gives a simple path. Its ends lie in distinct diamonds, since leaving and returning to the same one would reuse a bridge. The path crosses just two bridges and follows a rim arc between them.
+\emph{Criticality.} Every vertex other than $v$ has degree three, and $G_n-v$ is connected. A nonempty subgraph of minimum degree at least three contains a non-hub vertex and must retain all three edges at every such vertex it contains. Propagation through $G_n-v$ forces the entire graph. Hence every proper subgraph is $2$-degenerate and is $3$-colourable by reverse greedy deletion. This also excludes $K_4$ as a subgraph.
+
+\emph{Counting chords.} In $G_n-v$ every $x_i y_i$ is a bridge. A cycle avoiding $v$ is the rim or a triangle, both chordless. A cycle confined to one diamond has at most one chord. For any other cycle through $v$, deleting $v$ gives a simple path. Its ends lie in distinct diamonds, since leaving and returning to the same one would reuse a bridge. The path crosses just two bridges and follows a rim arc between them.
 
 Up to interchanging $a_i,b_i$, each end of the cycle is one of
 \[
@@ -59,10 +139,11 @@ Up to interchanging $a_i,b_i$, each end of the cycle is one of
 \]
 The long end contributes $vb_i$ and $a_iy_i$. The rim contributes one chord precisely when the arc has length $n-1$, and zero otherwise. These account for every possible chord. Thus $\ch(C)\le 2+2+1=5$. Equality requires two long ends and the long rim arc, giving length $4+4+n-1=n+7$, which is even.
 
-Take adjacent rim vertices and two long ends. The long arc gives five chords. The single rim edge instead gives a $9$-cycle with four chords.\hfill$\square$
+Take adjacent rim vertices and two long ends. The long arc gives five chords. The single rim edge instead gives a $9$-cycle with four chords, as in Figure~\ref{fig:wheel}.
+\end{proof}
 
-\begin{center}
-\begin{tikzpicture}[scale=.93,round/.style={circle,draw=ink,fill=white,inner sep=1.6pt},line cap=round]
+\begin{figure}[tb]\centering
+\begin{tikzpicture}[scale=.88,round/.style={circle,draw=black,fill=white,inner sep=1.6pt},line cap=round]
 \foreach \offset/\name in {0/{9-cycle},8/{12-cycle}}{
 \begin{scope}[xshift=\offset cm]
 \coordinate (v) at (0,-.3);
@@ -71,14 +152,14 @@ Take adjacent rim vertices and two long ends. The long arc gives five chords. Th
 \coordinate (b\i) at (\sgn*.68,.83);
 \coordinate (y\i) at (\sgn*2.3,1.52);
 \coordinate (x\i) at (\sgn*2.3,2.42);
-\draw[water,very thick] (v)--(a\i)--(b\i)--(y\i)--(x\i);
-\draw[rust,thick,dashed] (v)--(b\i) (a\i)--(y\i);
+\draw[thick] (v)--(a\i)--(b\i)--(y\i)--(x\i);
+\draw[dashed] (v)--(b\i) (a\i)--(y\i);
 }
 \ifnum\offset=0
-\draw[water,very thick] (x0)--(x1);
+\draw[thick] (x0)--(x1);
 \else
-\draw[rust,thick,dashed] (x0)--(x1);
-\draw[water,very thick] (x0)--(-1.7,3.12) node[round]{} --(0,3.44) node[round]{} --(1.7,3.12) node[round]{} --(x1);
+\draw[dashed] (x0)--(x1);
+\draw[thick] (x0)--(-1.7,3.12) node[round]{} --(0,3.44) node[round]{} --(1.7,3.12) node[round]{} --(x1);
 \fi
 \foreach \i in {0,1}{
 \node[round,label=above:{\small$x_{\i}$}] at (x\i) {};
@@ -87,117 +168,866 @@ Take adjacent rim vertices and two long ends. The long arc gives five chords. Th
 \node[round,label=left:{\small$y_{\i}$}] at (y\i) {};
 }
 \node[round,label=below:{\small$v$}] at (v){};
-\node[ink] at (0,-1.19){\small\name};
+\node[black] at (0,-1.19){\small\name};
 \end{scope}}
 \end{tikzpicture}
+\caption{Extremal cycles in $G_5$. Dashed edges are chords.
+Only the vertices on each cycle and the induced edges are drawn.}
+\label{fig:wheel}
+\end{figure}
 
-{\small Figure 1. Both extremal cycles for $n=5$. Dashed edges are chords. Only the induced edges on the selected vertices are shown.}
-\end{center}
-\newpage
+\section{Low vertices and precolourings}\label{sec:low}
+In what follows $G$ is $4$-critical. It has minimum degree at least
+three and is $2$-connected, by extending a colouring at a vertex of
+degree at most two or matching colourings across a cut vertex.
+Nonadjacent vertices cannot have identical neighbourhoods, since we
+could delete one and copy the colour of the other. Unless $G=K_4$,
+which we set aside, there is no $K_4$ subgraph. Put $H=G-S$.
+Every vertex of $H$ has degree three in $G$.
 
-\head{Part II\quad When four chords are unavoidable}
-Write $M(G)$ for the maximum number of chords on an odd cycle in $G$. Call a vertex \emph{high} if its degree is at least four. The graph in Part I has just one high vertex. We now ask when a graph with this restriction can attain $M(G)=4$.
+\begin{lemma}\label{lem:forest}
+Every component of $H$ consists of vertex-disjoint odd cycles and
+bridges, allowing vertices on no cycle.
+\end{lemma}
+\begin{proof}
+This is the subcubic case of Gallai's low-vertex theorem
+\cite{farzad,gallai}. We include the argument.
 
-\textbf{Theorem 2.} \emph{Let $G$ be a $4$-critical graph on at least $11$ vertices with at most one high vertex. Then $M(G)\ge4$. Equality holds exactly for the graphs $G_k$ of Section 2 with odd $k\ge3$, up to isomorphism. Here we allow a triangular rim as well.}
+Suppose $C$ is a shortest even cycle of $H$. Its chords form a matching, and each cuts off two even arcs, by minimality. Two noncrossing chords would shortcut two disjoint even arcs. Two crossing chords together with opposite arcs form two even cycles whose lengths sum to $|C|+4$. One is shorter than $C$, unless $|C|=4$, in which case we have a $K_4$. Thus $C$ has at most one chord.
 
-For clarity, $G_k-v$ consists of a central $k$-cycle with a separate triangle attached by one bridge at each vertex. The hub $v$ meets the other two vertices of each triangle. Thus among graphs satisfying the hypotheses, an equality example of order $N$ exists precisely when $N=4k+1$ with odd $k\ge3$.
-\begin{center}
-\begin{tikzpicture}[scale=.70, dot/.style={circle,draw=ink,fill=white,inner sep=1.45pt},line cap=round]
-\begin{scope}[xshift=-4.5cm]
-\foreach \i in {0,...,4}{
-  \coordinate (c\i) at (90+72*\i:1.10);
-  \coordinate (y\i) at (90+72*\i:1.77);
-  \coordinate (a\i) at (80+72*\i:2.49);
-  \coordinate (b\i) at (100+72*\i:2.49);
-  \draw[water,thick] (y\i)--(a\i)--(b\i)--cycle;
-  \draw[rust,thick] (c\i)--(y\i);
-}
-\draw[water,thick] (c0)--(c1)--(c2)--(c3)--(c4)--cycle;
-\foreach \i in {0,...,4}{
- \foreach \j in {a,b,c,y}\node[dot] at (\j\i) {};
-}
-\node[ink] at (0,-3){\small $G-v$ for $k=5$};
-\end{scope}
-\draw[->,thick,ink] (-1.3,0)--(1.3,0) node[midway,above]{\small contract};
-\begin{scope}[xshift=4.5cm]
-\foreach \i in {0,...,4}{
-  \draw[rust,thick] (0,0)--(90+72*\i:2.07) node[circle,draw=water,fill=white,inner sep=3pt]{\small$3$};
-}
-\node[circle,draw=water,fill=white,inner sep=3pt] at (0,0){\small$5$};
-\node[ink] at (0,-3){\small $T$ with cycle lengths};
-\end{scope}
-\end{tikzpicture}
+Colour $G-V(C)$ with three colours. Each vertex of $C$ has a list of available colours of size at least its degree in $G[V(C)]$. Trim each list to that degree. If $C$ is chordless and the lists coincide, alternate the two colours. Otherwise take adjacent $p,q$ on $C$ such that $p$ has a colour missing at $q$. If there is a chord, choose $p$ incident to it and $q$ not incident to it. Use this colour at $p$ and colour greedily around the long way to $q$. Every intermediate vertex has an uncoloured neighbour, and $p$ uses no colour from the list at $q$, a contradiction.
 
-{\small Figure 2. Contracting the cycles of $G_5-v$ produces a star.}
-\end{center}
-\head{4\quad The structure after deleting the hub}
-The graph $G$ is connected, has minimum degree at least three and has no cut vertex. Indeed one can combine colourings of components, extend across a vertex of degree at most two, or match colours at a cut vertex. Choose $v$ to be the high vertex if one exists, and any vertex otherwise. Then $H=G-v$ is connected, its degrees are two and three, and precisely the degree-two vertices are adjacent to $v$ in $G$.
+Two distinct cycles sharing an edge give three internally disjoint paths with common ends, two of the same parity. Edge-disjoint cycles meeting at a vertex require degree at least four in $H$. All other edges are bridges.
+\end{proof}
 
-\textbf{There is no even cycle in $H$.} Suppose $C$ is a shortest even cycle. Its chords form a matching by the degree bound. Each chord cuts off two arcs of even length, since an odd arc together with the chord would give a shorter even cycle.
+Contract each cycle in $H$ to a node. Each component becomes a tree $T$ of \emph{cycle nodes} and \emph{singleton nodes}. Distinct bridges at a cycle have distinct attachments. If $S=\varnothing$, the leaf of a nontrivial tree, or a one-node tree, contradicts cubicity. This leaves only $K_4$ in the all-low case.
 
-Two noncrossing chords would shortcut two disjoint even arcs, giving a shorter even cycle. For two crossing chords, joining either pair of opposite arcs by the chords gives an even cycle. The two lengths sum to $|C|+4$, so one is smaller than $|C|$ unless $|C|=4$. In that case the two chords give a proper $K_4$, impossible. Thus $C$ has at most one chord.
-\newpage
+\begin{lemma}\label{lem:private}
+Consider all assignments of three colours to $S$, up to a permutation
+of colours. An edge of $G[S]$ blocks assignments giving its ends the
+same colour. A component of $H$ blocks assignments that do not extend
+over that component and its edges to $S$. These sets of blocked patterns
+cover all assignments, and each has a private pattern covered by no
+other member. In particular $H$ has at most $3^{|S|}$ components.
+\end{lemma}
+\begin{proof}
+An uncovered assignment extends independently across all components.
+Deleting an edge of $G[S]$ or an entire component of $H$ gives a
+$3$-colouring whose restriction to $S$ is private to the deleted member.
+\end{proof}
 
-Colour $G-V(C)$ with three colours. At each vertex of $C$, the colours left by its outside neighbours form a list of size at least its degree in $G[V(C)]$, since it had degree three in $G$. Trim each list to exactly this degree.
+\begin{lemma}\label{lem:constant}
+A component of $H$ blocks a constant assignment to $S$ precisely
+when all its nodes are cycles. In that case it blocks an assignment
+if and only if all high neighbours of the component receive one colour.
+\end{lemma}
+\begin{proof}
+If there is a singleton, root at it and give all high vertices colour
+3. Colour singletons with 1 or 2 avoiding their parent colour. Enter
+a cycle along its parent bridge, colour the entry 3 and alternate 1
+and 2 on the rest. The entry has no high neighbour, and all outgoing
+bridges start at vertices of colour 1 or 2.
 
-For a chordless cycle with identical lists, alternate the two colours. Otherwise choose consecutive $p,q$ with a colour available at $p$ but not at $q$. For a chordless cycle use two different lists. When there is one chord, choose $p$ incident to it and $q$ not incident to it. Use the selected colour at $p$ and colour greedily along the long way to $q$. Each intermediate vertex has an uncoloured neighbour, and $p$ uses no colour from the list at $q$. This extends the colouring to $G$, a contradiction.
+For a tree of cycles peel from the leaves. At a nonroot cycle, when
+all positions other than its entry forbid the same colour $q$, the
+entry must take $q$ and this suffices. If these restrictions differ
+or one is absent, the cycle extends for every colour at the parent
+end of the bridge. Indeed a cycle with lists of size at least two is
+colourable if a list has size three (leave it to the end) or two
+lists differ (use the greedy argument above). Induction towards
+the root shows that failure occurs exactly when the same forbidden
+colour reaches every position of the root cycle, equivalently when
+all the original forbidden colours coincide.
+\end{proof}
 
-\textbf{Every vertex of $H$ lies on a cycle.} Two different cycles sharing an edge would give three internally disjoint paths between two vertices, two paths having the same parity. This gives an even cycle. Cycles meeting only at a vertex would require degree at least four. Thus the cycles are vertex-disjoint and odd. All remaining edges are bridges. Contracting each cycle gives a tree $T$, possibly with singleton nodes.
+In a nontrivial tree $T$, a singleton leaf has two distinct high neighbours. A cycle leaf has one bridge attachment, and each other vertex, called private, has one high neighbour. Call the leaf \emph{monochromatic} if these neighbours all coincide.
 
-If a singleton exists, root $T$ there. Give $v$ colour three and the root colour one. Colour successive singleton nodes using one or two, avoiding the parent colour. On entering a cycle along a bridge, colour its entry vertex three and alternate one and two on the remaining path. The entry has degree three in $H$, so is not adjacent to $v$. All outgoing bridges start at vertices coloured one or two. This gives a $3$-colouring, a contradiction. Consequently every node of $T$ represents an odd cycle.
+\begin{lemma}\label{lem:ends}
+If $M(G)\le3$, each high vertex labels at most one monochromatic
+leaf in the entire forest.
+\end{lemma}
+\begin{proof}
 
-\head{5\quad Two leaves force four chords}
-If $T$ has one node, $G$ is a wheel with odd rim length $k\ge11$. A rim path of length $k-2$ closed through $v$ gives an odd cycle with $k-3$ chords.
+Fix a high vertex $s$ and put $Q=G-s$. We first show that any two distinct vertices of $Q$ are joined by an odd path.
+
+No $2$-connected block $B$ of $Q$ with at least three vertices is bipartite. Indeed, delete the edges of $B$. Its vertices now belong to distinct components. For each vertex consider its component together with $s$ and the corresponding edges to $s$. In this proper subgraph, fix colour 3 at $s$. The vertex's possible colours form a nonempty set invariant under swapping 1 and 2. Two vertices forced to take 3 cannot be adjacent in $B$, for the two corresponding subgraphs and their joining edge would be a non-$3$-colourable proper subgraph. If $B$ were bipartite, give all forced vertices colour 3 and colour the others according to the bipartition with 1 and 2. Extend in each component to obtain a contradiction.
+
+There are no two incident bridges in $Q$. At a bridge $pq$ each side, together with $s$, must force its endpoint to take colour 3, or we could make the ends different. If $qr$ were also a bridge, a $3$-colouring of $G-pq$ would still force both $q$ and $r$ to take 3, since the side of $r$ beyond $qr$ is intact.
+
+Now follow the block chain between two vertices. If every block is a bridge, there is just one. Otherwise a nonbipartite $2$-connected block lets us choose either parity between its two interfaces. By Menger's theorem link them by two vertex-disjoint paths to distinct vertices of an odd cycle in the block, stopping at first contact. Zero-length paths are allowed. The two arcs give opposite parities.
+
+If two monochromatic leaves have label $s$, take this odd path between their bridge attachments in $Q$. It cannot enter their private vertices. At each end travel from $s$ to a private neighbour of the attachment and take the long way round the leaf cycle to the attachment. The length of each end is odd and each contributes at least two chords, the bypassed cycle edge and at least one more edge to $s$. This gives a forbidden odd cycle.
+\end{proof}
+
+\section{One high vertex}\label{sec:one}
+Suppose $S=\{v\}$. The graph $H$ is connected and blocks the constant
+pattern. Thus its tree $T$ consists entirely of cycles by
+Lemma~\ref{lem:constant}.
+\begin{corollary}\label{cor:one}
+The only $4$-critical graphs with $|S|\le1$ and $M(G)\le3$ are
+$K_4$ and $W_5$.
+\end{corollary}
+\begin{proof}
+The all-low case follows from Lemma~\ref{lem:forest} and cubicity.
+Otherwise a nontrivial $T$ has two monochromatic leaves with label $v$,
+contradicting Lemma~\ref{lem:ends}. Hence $G=W_k$ for odd $k\ge5$.
+A cycle through $v$ uses a rim path. The longest odd such path has
+length $k-2$, giving $M(W_k)=k-3$. The rim alone is chordless.
+Conversely $W_5$ requires four colours, and deleting a rim or spoke
+edge permits greedy removal of the rim. Clearly $M(K_4)=0$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+By the corollary $M(G)\ge4$. Suppose equality holds.
+
+If $T$ has one node, $G$ is a wheel with odd rim length $k\ge11$. A rim path of length $k-2$ closed through $v$ gives an odd cycle with $k-3>4$ chords, a contradiction.
 
 Otherwise choose any two leaves of $T$. In a leaf cycle of length $\ell$, let $y$ be the attachment of the unique bridge. Go from $v$ to a neighbour of $y$ in that cycle and then the long way round to $y$. This path has odd length $\ell$. It supplies $\ell-1$ chords after closure, from the unused edge and $\ell-2$ further hub edges.
 
 Connect the two leaf paths along the tree. A single bridge gives odd total length. If there is an intermediate cycle, its two possible arcs between the entry and exit attachments have opposite parities. Choose the parity giving an odd cycle. The two leaves alone give at least $2+2=4$ chords. Equality forces every leaf to be a triangle. A tree of just two such leaves would give only seven vertices.
-\newpage
 
-\head{6\quad Equality forces a star}
-Suppose $M(G)=4$. If $T$ has diameter at least three, choose adjacent internal nodes $A,B$. On cycle $A$ start at the attachment towards $B$ and go to the next bridge attachment in cyclic order. Choose one leaf beyond each of these two bridges. The connecting route passes through both $A$ and $B$.
+If $T$ has diameter at least three, choose adjacent internal nodes $A,B$. On cycle $A$ start at the attachment towards $B$ and go to the next bridge attachment in cyclic order. Choose one leaf beyond each of these two bridges. The connecting route passes through both $A$ and $B$.
 
 If the two attachments are adjacent, take the long arc in $A$, leaving their joining edge as a chord. Otherwise take the gap between them with no intervening attachment. An interior vertex of this gap contributes a hub chord. Choose the parity in $B$ to make the full cycle odd. The extra chord contradicts $M(G)=4$.
 
 Thus $T$ is a star. Let $k$ be its central cycle length, with $t\ge2$ bridge attachments. Each other vertex on this cycle is directly adjacent to $v$.
 
-\textbf{Case $t\ge3$.} If a non-attachment $w$ exists, cut the cyclic order at $w$. Two attachments have the same position parity on the remaining path. The complementary arc through $w$ has odd length. With the two long leaf paths and two bridges this produces an odd cycle with the extra chord $vw$. Thus $t=k$.
+\emph{Case $t\ge3$.} If a non-attachment $w$ exists, cut the cyclic order at $w$. Two attachments have the same position parity on the remaining path. The complementary arc through $w$ has odd length. With the two long leaf paths and two bridges this produces an odd cycle with the extra chord $vw$. Thus $t=k$.
 
-\textbf{Case $t=2$.} If the attachments are nonadjacent, the odd arc between them has an interior vertex adjacent to $v$, again impossible. For adjacent attachments, $k=3$ gives just ten vertices. For $k\ge5$, take the central arc of length $k-1$ and use leaf paths of lengths three and two. Including both bridges gives odd length $k+6$. There are at least $2+1+(k-2)=k+1$ chords from the long leaf path, the skipped edge and the hub. This excludes $t=2$. Hence every central vertex is attached to its own leaf triangle. These are all the vertices of $H$.
+\emph{Case $t=2$.} If the attachments are nonadjacent, the odd arc between them has an interior vertex adjacent to $v$, again impossible. For adjacent attachments, $k=3$ gives just ten vertices. For $k\ge5$, take the central arc of length $k-1$ and use leaf paths of lengths three and two. Including both bridges gives odd length $k+6$. There are at least $2+1+(k-2)=k+1$ chords from the long leaf path, the skipped edge and the hub. This excludes $t=2$. Hence every central vertex is attached to its own leaf triangle. These are all the vertices of $H$.
 
-\textbf{Converse.} For the stated star construction, a $3$-colouring forces all leaf attachments to have the hub colour, leaving two colours for an odd central cycle. Four colours suffice. All vertices except $v$ have degree three and $G-v$ is connected. A nonempty subgraph of minimum degree three therefore propagates from any non-hub vertex to all of $G$. This proves criticality by greedy deletion.
+This is precisely $G_k$. The converse is Theorem~\ref{th:wheel}.
+\end{proof}
 
-A cycle avoiding $v$ or confined to one triangle and the hub has at most one chord. Other cycles use two leaf triangles and one central arc. Each end gives at most two chords. Five require two long ends and a central arc of length $k-1$, giving even length $k+7$. Using the short edge between adjacent attachments with two long ends gives a $9$-cycle with four chords. \hfill$\square$
+\section{Two high vertices}\label{sec:two}
+\begin{proposition}\label{prop:two}
+If $|S|=2$ and $M(G)\le3$, then $G\cong J$.
+\end{proposition}
 
+Write $S=\{u,v\}$. Every component of $H=G-S$ meets both high
+vertices by $2$-connectivity. Call a low vertex of degree two in $H$
+\emph{marked} and label it by its unique high neighbour. A singleton
+leaf, denoted by $Z$, meets both $u$ and $v$. Two such leaves cannot
+have the same low neighbour, since they would have identical neighbourhoods.
 
-\textbf{Consequence.} Any $4$-critical example of order at least $11$ with $M(G)\le3$ must have at least two high vertices. Whether arbitrarily large such examples exist is not resolved by Theorem 2.
+There are two precolouring patterns on $S$, equal and different.
+A component blocking equality consists entirely of cycle nodes by
+Lemma~\ref{lem:constant}. It permits different colours since it meets
+both high vertices. Consequently there is a unique component $D$ blocking
+different colours. If $uv$ is present this is the only component.
+Otherwise there is exactly one further component $F$ blocking equality.
+These assertions follow from the private patterns in
+Lemma~\ref{lem:private}.
 
-\newpage
-\head{7\quad Scope of the bounds}
-In the notation of Chen and Ning \cite[Conjecture 1.3]{C}, let $g_4(N)$ be the minimum of $M(G)$ over $4$-critical graphs of order $N$ whenever such graphs exist. Setting $n=2s+1$ in Theorem 1 gives
+Fix colours $1,2$ on $u,v$. The component $D$ cannot be a single
+cycle, since then the lists would differ. Every cycle leaf of $D$ is
+monochromatic, since different forbidden colours would allow extension
+over that leaf for any colour at the other end of its bridge.
+There is at most one leaf of each label by Lemma~\ref{lem:ends}.
+Moreover a $Z$ cannot be attached to a cycle node of tree degree two.
+Delete the cycle and this leaf, colour the rest and give $Z$ colour 3.
+The edge $uv$ or the intact $F$ ensures different high colours. One
+cycle vertex now forbids 3 and a nonattachment forbids 1 or 2.
+The cycle can be coloured, a contradiction.
+
+\subsection{Paths between the high vertices}
+For a $u,v$-path whose interior is low, count as \emph{extra} the unused
+edges on its vertices other than $uv$. Each $Z$ end gives one.
+A monochromatic leaf of length $\ell$ contributes $\ell-1$ by the long
+route of Lemma~\ref{lem:ends}. We may shorten this end by one, taking
+a rim segment of length $\ell-2$ after the high edge. At least $\ell-3$
+extra edges remain. An internal singleton of tree degree two supplies
+one extra edge. At any intermediate cycle the choice of arc switches
+parity. Between consecutive bridge attachments in cyclic order one can
+also secure an extra edge, either by bypassing their common edge or
+by following the gap containing an interior marked vertex.
+
+\begin{lemma}\label{lem:nonadj}
+The high vertices are adjacent.
+\end{lemma}
+\begin{proof}
+Otherwise we construct an even $u,v$-path in $F$ and an odd one in $D$,
+each with at least two extra edges. Their union contradicts $M(G)\le3$.
+
+If $F$ is a single cycle, take adjacent vertices with different labels
+and use the long arc. The unused edge and an interior high edge suffice.
+If $F$ has several cycles, choose two different leaf cycles with private
+vertices labelled $u$ and $v$, respectively. Failure of this choice
+would make all leaves monochromatic of the same label. At either end
+use the longer arc from the chosen vertex to the bridge attachment.
+Adjacent ends of this arc give a skipped edge and an interior high
+edge. Otherwise at least two interior high edges are available. Switching
+one arc if necessary preserves the two extra edges at the other end.
+
+If $D$ has two cycle leaves they have distinct labels. Use both long
+ends and shorten one if necessary. If there is just one cycle leaf,
+join it to a $Z$. An intermediate cycle lets us choose parity at once.
+Without such a cycle the long ends have odd total path length exactly
+when the bridge distance is odd. Thus we need only consider the case
+where all $Z$ leaves are at even distance from the cycle leaf.
+It suffices to find a route through a degree-two singleton, since
+shortening the cycle end then leaves the singleton and the $Z$ as
+two extra edges. For one $Z$ this follows from the positive even
+distance. Otherwise root at the cycle leaf and take a deepest branch
+vertex. Its two arms ending at leaves have the same parity and cannot
+both have length one. A longer arm supplies the required singleton.
+
+If all leaves are of type $Z$, route through any intermediate cycle to
+choose parity. In the absence of cycles two leaves must be at odd
+distance. Otherwise all leaves lie on one side of the bipartition.
+Give that side colour 3 and the other side colours 1 or 2 independently,
+avoiding the at most one high neighbour at each vertex. This contradicts
+the defining property of $D$. The two $Z$ ends suffice.
+\end{proof}
+
+\subsection{Eliminating cycle leaves}
+We now have $H=D$. An even $u,v$-path closes through $uv$.
+An odd one can close through an unused $Z$, gaining $uv$ as a chord.
+
+Suppose first that there are two cycle leaves. Both long ends together
+supply four extra edges. An intermediate cycle or an unused $Z$ therefore
+suffices. In the remaining case the tree is a path with an odd number
+of bridges. If there is an internal singleton, there are at least two,
+compensating for shortening one end. With only one bridge, each leaf
+has length at least five since its high vertex has degree at least four.
+Again we may shorten one end.
+
+Suppose there is one cycle leaf and at least two $Z$ leaves.
+A long route from it to any $Z$ has three extra edges and must be
+even, by the unused $Z$. There is no intermediate cycle and no degree-two
+singleton on any such route. Root at the cycle leaf. A deepest fork
+has two children with identical neighbourhoods, a contradiction.
+
+With one cycle leaf labelled $u$ and one $Z$ the tree is a path.
+If there is an intermediate cycle, the neighbour of $Z$ is a degree-two
+singleton by the observation at the start of the section. This supplies
+a fourth edge and the cycle controls parity. Otherwise there are $m\ge2$
+internal singletons since $v$ needs two more neighbours besides $u,Z$.
+The long path has at least $\ell-1+1+m$ extra edges. After shortening
+it if necessary, four remain unless $\ell=3$ and $m=2$. In this case
+both marks are $v$. From $Z$ to the triangle attachment use colours
+$3,1,3,1$ in order and give its other vertices 2 and 3, a contradiction.
+
+\subsection{Only singleton leaves}
+For two leaves the tree is a path. If there is a cycle, the two
+neighbours of the leaves are distinct degree-two singletons. They give
+the two additional edges needed, and the cycle controls parity. Otherwise
+the leaf distance is odd by the bipartition argument above. The number
+$m$ of internal singletons is even and at least two by the high degrees.
+If $m\ge4$, omit one leaf and start at the high neighbour of its
+neighbour, ending at the other high vertex through the remaining leaf.
+The resulting even path has $m-1+1$ extra edges. For $m=2$ the marks
+are distinct by the high degrees. Give both leaves 3 and each internal
+vertex the colour in $\{1,2\}$ different from its mark.
+
+Assume there are at least three leaves. A path between high vertices
+using two leaf ends already has two extra edges. If odd it admits
+no further extra edge, because a third leaf closes it with $uv$ as
+a chord. If even it admits at most one further extra edge.
+
+If the tree has only singletons, any leaf path through a degree-two
+singleton must be even. All leaves on opposite sides of that singleton
+are therefore at even distance, putting all leaves in the same bipartition
+class. This is impossible as before. Without degree-two singletons
+a longest path gives two leaves with a common neighbour.
+
+If a cycle node exists, there is no degree-two singleton. A leaf path
+through both could be made odd while retaining an extra marked edge.
+If there are two cycle nodes $A,B$, choose at $A$ the attachment towards
+$B$ and the next attachment in cyclic order. Extend in both directions
+to leaves, going through $B$. Obtain an extra edge at $A$ as in the
+path count and choose odd parity at $B$, a contradiction.
+
+Root at the sole cycle. A deepest singleton fork would have two leaf
+children, so all leaves attach directly. If a cycle vertex $w$ has no
+leaf, two attachments have the same position parity on the path left
+after deleting $w$. The complementary odd arc through $w$ yields
+a forbidden odd path with an extra marked edge. Thus every cycle vertex
+has a leaf. With four or more attachments, take four in cyclic order.
+Join their leaves alternately to $u,v,u,v$. Pair consecutive attachments
+by disjoint arcs in each of the two possible ways. Each resulting cycle
+has the four unused high edges as chords. The sum of their lengths is
+odd since together their arcs partition the odd cycle. This leaves only
+the triangle, giving $J$.
+
+\subsection{The exceptional graph}
+The edge $uv$ forces all $z_i$ to the same third colour, making the
+triangle impossible to colour with three colours. Four colours suffice.
+Deleting $uv$ allows equal high colours, after which one colours the
+triangle and then the $z_i$. Any other edge deletion permits greedy
+removal of the low vertices, starting at an affected endpoint and
+propagating through the connected low graph. This proves criticality.
+
+A five-cycle with four chords would contain a $K_4$ on its vertices.
+A seven-cycle omits a vertex of degree at least three, leaving at most
+$13-3=10$ induced edges. Finally
+$u z_1 y_1 y_2 z_2 v z_3 u$ has three chords. This proves
+Proposition~\ref{prop:two}.\hfill$\square$
+
+\section{Three high vertices}\label{sec:three}
+\begin{proposition}[Computer-assisted]\label{prop:three}
+No $4$-critical graph with exactly three high vertices has $M(G)\le3$.
+\end{proposition}
+
+Suppose otherwise. Name the high vertices $a,b,c$. Throughout this
+section the colours are $0,1,2$. Up to permutation of colours the
+patterns on $a,b,c$ are
 \[
- g_4(8s+5)\le 4\qquad(s\ge2).
+ 012,\quad 001,\quad 010,\quad 011,\quad 000 .
 \]
-The orders $20m+31$ in \cite{A} are $3$ or $7$ modulo eight. Our orders are $5$ modulo eight. For any $r$, taking $4n+1>r$ makes all subgraphs on at most $r$ vertices $3$-colourable. Theorem 2 only gives a lower bound in the restricted class, so it does not establish $g_4(8s+5)=4$.
+A component of $H$ or an edge in $G[S]$ covers the patterns it blocks.
+By Lemma~\ref{lem:private} we seek a minimal cover of these five patterns.
+Each component must touch at least two high vertices. We first describe
+a finite computation of a superset of the possible components, then
+test the covers. Tables~\ref{tab:jobs} and~\ref{tab:assembly} give the
+outputs needed for the proof.
 
-\head{8\quad Verification and future work}
-\textbf{Part I.} The companion file \texttt{Wheel1091.lean} uses Lean 4.28.0 and only \texttt{Init}. A cycle is an injective map from cyclic indices preserving each edge including the closing edge. The formal proof counts induced edges on its vertex set $S$. At most two branches contribute away from the rim and hub. A cycle crossing a branch boundary must cross it in both directions, and the only exit away from the hub is a single bridge of $G_n-v$.
+\subsection{Rooted components}
+Fix a pattern that a component must block. Cut a high--low edge and
+root the component at its low endpoint. Each subtree with its parent
+edge removed permits a nonempty set of colours at its exit. A unique
+colour $q$ there forbids $q$ at the parent. Two or more choices impose
+no restriction. A direct edge to a high vertex transmits its preassigned
+colour. The following rules describe all exits transmitting $q$.
+\begin{enumerate}
+\item A singleton has two remaining neighbours. They must transmit the
+two distinct colours other than $q$.
+\item At a cycle the nonexit vertices, an even positive number, must
+all receive the forbidden colour $q$ from their branches.
+\end{enumerate}
+Indeed a singleton always has some choice. For a cycle the exit
+initially has all three colours and the others have at least two, so
+some colouring exists. For any fixed parent colour, each list has
+size at least two. Such lists on an odd cycle fail precisely when all
+are the same two-element set, by the greedy argument of
+Lemma~\ref{lem:forest}. Thus the cycle rule is necessary and sufficient.
+In particular an unrestricted child cannot occur below a forced exit.
+The root blocks the given pattern exactly when it transmits the colour
+of the cut high endpoint.
 
-For $v\in S$, each branch contributes at most three more edges than selected internal vertices. The rim contributes at most as many edges as vertices. Subtracting one for the hub leaves at most five chords. Equality forces two full branches and the entire rim, hence even length. The case $v\notin S$ is checked separately. The theorem \texttt{Wheel.Cycle.direct\_eq} verifies the identity $\ch(C)=|E(G_n[S])|-|S|$. Theorems \texttt{Wheel.main} and \texttt{Wheel.unbounded} cover Theorem 1 and unbounded order.
+Encode a direct contact by its letter, a singleton with children $A,B$
+by $\mathtt{*}AB$, and a cycle by $[A_1\cdots A_{2j}]$ in order from
+the exit. A complete word appends a dash and the cut letter. The generator
+orders singleton children by their two transmitted colours and identifies
+a sequence with its reversal when forming a cycle. Both orientations
+are retained for extending sequences. After generation the same rules
+evaluate a word on \emph{all} patterns, permitting unrestricted exits.
 
-\textbf{Part II.} Theorem 2 currently has a mathematical proof. We plan to add its Lean formalisation in a future update. This includes the lower bound, the equality classification and the triangular rim case. A Python check tested the classification after the tree reduction on $3{,}731$ layouts of orders $11$--$23$, including isomorphic repeats. This finite check does not establish the reduction or the general theorem.
+\subsection{Safe tests during generation}
+Reject any partial graph containing an odd cycle with at least four
+chords. For a consecutive sequence of $m\ge2$ cycle vertices carrying
+branches, join its ends by a temporary arc of length two for even $m$
+and three for odd $m$. The true remaining arc includes the exit and has
+length at least two and parity $m\bmod 2$. Any cycle using an interior
+vertex of the temporary arc traverses it in full. Replacement by the true
+arc preserves simplicity and parity, and no counted chord is lost.
+For $m=1$ no arc test is made.
 
-{\small\textbf{Contributions.} Pengxiang Bai proposed improving the bound, asked whether three chords suffice, requested verification and maintains the repository. GPT, an AI system, developed the construction and arguments, wrote the code and drafted the text. Independent review is invited. No priority claim is made.}
+We also use one of the following auxiliary graphs between two high
+vertices when an external component guarantees its replacement.
+All internal vertices of replacing paths are low and external to
+the component being generated.
+\begin{itemize}
+\item $E$ is a two-edge path representing an even path.
+\item $O$ is a three-edge path representing an odd path of length at
+least three.
+\item $B$ is a path $sxyz t$ with the additional edge $xz$.
+It represents an odd path of length at least three and an even path
+with an extra edge on its vertices, other than $st$.
+\end{itemize}
+A cycle using an internal vertex of $B$ is either its triangle or uses one of its two
+terminal paths. Only the even path requires an extra edge. The two
+replacing paths need not be disjoint. No auxiliary edge is retained
+in the final assembly.
 
-\begingroup\small
+\subsection{Choice of environments}
+For a triangle or a two-edge path on $S$ use just those edges and
+generate each pattern they permit. For the sole edge $ab$, first
+generate all components blocking $012$. If a component privately
+blocks $010$, a different component blocks $012$ and allows $010$.
+Of the first table for $ab$, precisely 846 words allow $010$.
+A path search on each, excluding the third high vertex from the
+interior, gives an even $a,c$-path or an odd $b,c$-path.
+Thus it suffices to use $E_{ac}$ or $O_{bc}$ for $010$.
+Interchanging $a,b$ also handles $011$.
+
+Suppose $S$ is independent. A component blocking $000$ consists of
+cycles and permits $012$ by Lemma~\ref{lem:constant}. Such a component
+supplies $B$ for some pair. For a single cycle use two adjacent
+vertices of different labels and the two arcs between them.
+For a tree with at least two leaves, all of them cycles, choose a private
+vertex next to the attachment of one leaf and a differently labelled
+private vertex in another leaf. If no such choice exists, all private
+vertices on all leaves have the same label, contrary to
+Lemma~\ref{lem:ends}. Take the long arc in the first leaf, preserving
+the skipped edge, and adjust parity in the second. This argument also
+works with singleton nodes between cycle leaves.
+
+Thus a target allowing $000$ can be generated with $B_{ab}$ after
+renaming, using $012,001,010$ and symmetry in $a,b$. For a target
+blocking $000$, an external component blocks $012$. A singleton leaf
+or an isolated low vertex there supplies $E$. Otherwise all leaves
+are cycles, supplying $B$ by the preceding argument. A single cycle
+meeting two labels cannot block $012$. We take all permutations of
+the three names in the independent case.
+
+\begin{table}[tb]
+\caption{Closure of the component tables. The last three columns give
+the maximum term weight, maximum sequence weight and stopping layer.}
+\label{tab:jobs}\centering\small
+\begin{tabular}{llrrrrr}
+\hline
+High edges & Auxiliary & Pattern & Words & $t$ & $p$ & Layer\\
+\hline
+$ab,bc,ca$ & none & 012 & 45 & 8 & 9 & 18\\
+$ab,bc$ & none & 012 & 155 & 16 & 17 & 34\\
+$ab,bc$ & none & 010 & 98 & 15 & 16 & 32\\
+$ab$ & none & 012 & 922 & 22 & 23 & 46\\
+$ab$ & $E_{ac}$ & 010 & 104 & 15 & 16 & 32\\
+$ab$ & $O_{bc}$ & 010 & 104 & 15 & 16 & 32\\
+none & $B_{ab}$ & 000 & 436 & 20 & 21 & 42\\
+none & $E_{ab}$ & 000 & 1137 & 21 & 22 & 44\\
+none & $B_{ab}$ & 012 & 395 & 22 & 23 & 46\\
+none & $B_{ab}$ & 001 & 156 & 22 & 23 & 46\\
+none & $B_{ab}$ & 010 & 408 & 22 & 23 & 46\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Closure and assembly}
+Give each term its number of low vertices as weight. A sequence counts
+its cycle positions as well as their terms. Start with letters and the
+empty sequence at weight zero. At weight $n$ form singleton terms,
+prepend a term to a sequence, and close even nonempty sequences by
+adding an exit. All inputs have smaller weight. If the current maxima
+are $t,p$, the three new weights are bounded respectively by
+\[
+ 2t+1,\qquad t+p+1,\qquad p+1.
+\]
+Once all layers through their maximum have been processed
+and the last layer is empty, a first missing object would have inputs
+already processed. This proves closure. The resource limit of 60 causes
+failure if reached without closure. In particular the stopping layer
+46 in Table~\ref{tab:jobs} is not an order cutoff for $G$.
+
+Combine the indicated tables, discard words touching fewer than two
+high vertices, and identify isomorphic components fixing $a,b,c$
+pointwise. Start with the high edges. At each stage choose the first
+uncovered pattern and try every component covering it. Reject a choice
+if any member loses its private pattern, or if an odd cycle has at
+least four chords. Neither condition can be repaired by adding more
+components. When coverage is complete, require degree at least four
+at each high vertex. Completeness follows by following the members
+of any putative minimal cover in this order.
+
+\begin{table}[tb]
+\caption{Assembly after renaming. Tests count calls to the cycle test
+after the other filters. A passed test may concern an incomplete cover.}
+\label{tab:assembly}\centering\small
+\begin{tabular}{lrrrrr}
+\hline
+High edges & Words & Classes & Tests & Passed & Solutions\\
+\hline
+$ab,bc,ca$ & 45 & 13 & 0 & 0 & 0\\
+$ab,bc$ & 237 & 55 & 161 & 22 & 0\\
+$ab$ & 1190 & 223 & 4436 & 174 & 0\\
+none & 6702 & 900 & 245998 & 872 & 0\\
+\hline
+\end{tabular}
+\end{table}
+
+The cycle test enumerates simple paths from their least high vertex,
+numbering high vertices first. For a path on $m$ vertices the algorithm maintains the
+number of induced edges minus $m$. It starts at $-1$ and increases by
+the number of previous neighbours minus one at each step. If the end
+is adjacent to the start and $m$ is odd, this is the chord count.
+Cycles avoiding high vertices are chordless in these graphs. Exceeding
+the implementation limit of 64 vertices is an error, never a rejection.
+The last column of Table~\ref{tab:assembly} proves
+Proposition~\ref{prop:three} subject to the computation.\hfill$\square$
+
+\begin{proof}[Proof of Theorem~\ref{th:small}]
+Combine Corollary~\ref{cor:one} and Propositions~\ref{prop:two}
+and~\ref{prop:three}.
+\end{proof}
+
+\section{Lengths of low cycles and paths in the forest}\label{sec:control}
+For the rest of the proof assume $|S|\le h$, $h\ge1$, $G\ne K_4$
+and $M(G)\le3$. By Lemma~\ref{lem:ends} at most $h$ leaves are
+monochromatic.
+
+For any other leaf choose two distinct high neighbours $a,b$. A route from either of them through the leaf can supply a chord whenever both high vertices are visited. For a singleton the unused high edge is a chord. For a cycle enter at one chosen private vertex and take the arc through the other chosen private vertex to the attachment, leaving its high edge unused.
+
+Set
+\[
+ B=10h+3\binom h2,\qquad D=7h+3\binom h2.
+\]
+
+\begin{lemma}\label{lem:cycles}
+Every low cycle has length at most $B$. At most $D$ internal nodes of
+any tree path are cycle nodes.
+\end{lemma}
+\begin{proof}
+
+At a low cycle every vertex has either a direct edge to a high vertex or an outgoing bridge. If one high vertex touches at least ten positions, take the first and sixth in cyclic order. Each arc has at least four further contacts to that high vertex. Close the odd arc through it.
+
+For each bridge choose a leaf beyond it. The chosen branches are disjoint, and at most $h$ choices are monochromatic. Suppose four others carry the same chosen pair $\{a,b\}$. Order their attachments $A,B',C,D'$ around the cycle, and route the first and third branches to $a$, the others to $b$, as above. Keep the branches fixed and use the two different pairings by disjoint consecutive arcs. Both give simple cycles with four chords. Their lengths sum to twice the total branch length plus the odd cycle length. One is odd, a contradiction. There are therefore at most $9h$ direct positions and $h+3\binom h2$ bridges, proving the first bound.
+
+On a tree path choose, at each internal cycle node, one position other than the two path attachments. For a direct high edge, record its high endpoint. Suppose the same high vertex occurs seven times. Close the segment from the first position to the last through that vertex. At four intervening cycles use the arc through the recorded vertex. At the fifth, choose parity freely. This produces a forbidden odd cycle, so there are at most $6h$ direct records.
+
+At each remaining position select a leaf down the side bridge. Four occurrences of the same pair again suffice. Connect occurrences 1 and 2 along the tree path, and likewise 3 and 4, making two internally disjoint $a,b$ paths. The first cycle node lets us choose parity between the side attachment and the exit towards the second occurrence, preserving the four leaf chords. The side subtrees are disjoint, so at most $h$ of the selected leaves are monochromatic. Thus the number of internal cycle nodes is at most $6h+h+3\binom h2$.
+\end{proof}
+
+\section{Repeated intervals of singleton nodes}\label{sec:strip}
+Consider a run of consecutive internal singleton nodes
+$x_1,\ldots,x_m$ on a tree path. A \emph{cell} consists of $x_i$
+and the entire low subtree reached by its third edge if this is a bridge.
+There are no edges between cells except the successive path edges.
+Assume for now that none of these side subtrees contains a monochromatic
+leaf.
+
+A \emph{contact} is a simple path from $x_i$ to some $s\in S$ staying
+in its cell until the last step. Its parity label is $i$ plus its length
+modulo two. Its \emph{gain} counts unused edges between low vertices of
+the contact and unused edges from those low vertices to any high vertex.
+The latter count as chords only if the high endpoints are visited.
+
+At each position record five possible flags for each $s\in S$.
+Record the two possible parity labels separately, the presence of
+$x_i s$, and the attainability of gain at least one and at least two
+on contacts to $s$. Gain flags do not prescribe a parity. The
+\emph{signature} of an interval is the union of the flags there. Put
+\[
+ R=18,\qquad W=R^{5h}.
+\]
+Every position has a contact. In a word of length $R^b$ over nonempty
+sets of at most $b$ available flags, some subword splits into $R$
+consecutive nonempty intervals of equal union. Indeed split into $R$
+equal parts. If some part misses a flag present in the word, recurse
+in that part with at most $b-1$ flags. For $b=1$ the assertion is
+immediate.
+
+\begin{lemma}\label{lem:strip}
+No subrun splits into $18$ consecutive nonempty intervals of equal
+signature. In particular $m<W$.
+\end{lemma}
+\begin{proof}
+Restrict to such a subrun, retaining the original indices. Let $l,r$
+be its first and last low vertices, and $U$ the high vertices adjacent
+to its cells. Every member of $U$ has a contact in every interval.
+
+\step{Ordering the contacts}
+We shall use a cycle through a selected nonempty subset of $U$ or
+a path between any two specified distinct members of $U\cup\{l,r\}$.
+Include all prescribed high endpoints in the subset. Order the selected
+high vertices along the route, placing high endpoints first or last
+as required. Orient any low endpoints so that $l$ starts or $r$ ends
+the route. For a cycle start and finish at the same high vertex.
+
+Assign the incidences at the high vertices to separate intervals in
+traversal order from left to right. Between successive high vertices
+follow a contact backwards, move right on the low path and follow a
+contact forwards. At an internal high vertex leave by a later contact,
+skipping the intervening low segment. Use initial and final low segments
+for low endpoints. The segments used are disjoint. This also gives
+a simple cycle for one high vertex by using two distinct contacts.
+We leave an interval free at each end to accommodate low endpoints.
+
+We need four unused edges with both ends visited. For a cycle we also
+require that at any one selected high vertex a designated incidence
+can be assigned either available parity label, with all other choices
+fixed. The vertex to be tested may be chosen anywhere in $U$.
+
+\step{A direct high edge}
+If some direct edge is recorded, select its high label and include
+the prescribed high endpoints or the vertex to be tested. This uses
+at most three high vertices. Reserve four intervals strictly inside a
+traversed low segment, using a segment incident with $l$ or $r$ if
+necessary. Each contains a direct edge to the selected label. These
+four edges are unused and independent of the contact choices.
+
+\step{Gain from side trees}
+Otherwise every cell has a side tree. Let $A$ be the labels for which
+gain at least one is available. A singleton leaf gives gain one to
+either of its two high neighbours. A mixed cycle leaf gives gain at
+least two to each of two labels. Take the longer arc from the attachment
+to a private vertex of the desired label. If the ends are adjacent,
+the skipped edge and an interior high edge count. Otherwise there are
+at least two internal private vertices. In particular $|A|\ge2$.
+
+If $A=\{a,b\}$ and one of them cannot attain gain two, every side
+leaf is a singleton with high neighbours $a,b$. Any unused low edge
+on a path to such a leaf, or a high edge at an internal vertex, would
+give gain two to both labels by changing the final step. Hence a side
+tree contains no cycle. Indeed, on entering a cycle at $p$, if a cycle
+neighbour leads to a child bridge, use the long arc to that neighbour
+and continue to a leaf. Otherwise pass through a neighbour to a child
+bridge, gaining the neighbour's high edge. Such a bridge exists because
+the cycle is not a leaf. No internal singleton of the side tree has a
+high neighbour either. A deepest fork would have children with identical
+neighbourhoods. Thus the side tree is just one leaf. Both contacts have
+length two, so adjacent positions give opposite parity labels.
+Equal signatures give both labels in every interval. A cycle through
+$a,b$ uses four contacts, each supplying one unused high edge. Switching
+one parity makes one of the resulting cycles odd, a contradiction.
+
+\step{Retaining four edges}
+In the remaining cases choose three base labels with gain one, or two
+with gain two. For a cycle add the vertex to be tested if necessary.
+For a path add the prescribed high endpoints. There are at most eight
+incidences, since new path endpoints require only one each. Ignore all
+gain at the switchable incidence on a cycle. At least five units remain
+in the first case and six in the second. On a path at most two base
+incidences are lost, leaving at least four units in either case.
+
+Reserve eight intervals between the two contacts of one link between
+consecutive high vertices. Such a link exists since there are at least
+two base labels. With the two end intervals the total required is at
+most $8+8+2=18$. Realise the asserted gains on the fixed contacts and
+choose four distinct unused edges. They are distinct across contacts
+because the low vertices lie in disjoint cells. At most four high
+endpoints of these edges are missing. Insert each missing vertex once
+by diverting the link to it and back through contacts in two successive
+reserved intervals. These contacts exist by equality of signatures.
+The inserted vertices are distinct and the detours use disjoint cells.
+No selected edge can be used in a detour since its low endpoint lies
+in an original contact cell. All four edges now have both endpoints
+on the route.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.82cm]
+\draw (0,0)--(1,0);
+\foreach \j in {0,...,3}{
+ \pgfmathsetmacro{\z}{1+3*\j}
+ \draw[thick] (\z,0)--(\z+1,1.15)--(\z+2,0)--(\z+3,0);
+ \draw[densely dotted] (\z,0)--(\z+2,0);
+ \fill (\z,0) circle(1.6pt) (\z+2,0) circle(1.6pt) (\z+1,1.15) circle(1.6pt);
+ \node[above] at (\z+1,1.15) {$s_{\the\numexpr\j+1\relax}$};
+}
+\end{tikzpicture}
+\caption{Inserting four missing high endpoints into a single link.
+Each sloping segment represents a contact. The dotted portions are skipped.}
+\label{fig:insert}
+\end{figure}
+
+\step{Parity}
+For contacts of lengths $p,q$ at positions $i<j$ the length of a link
+has parity $(i+p)+(j+q)$ modulo two. The chosen edges and the inserted
+detours are independent of the switchable contact, which remains in its
+own interval. Switching its label therefore changes total parity while
+preserving the four chords. Hence each member of $U$ has a unique
+parity label.
+
+No cell contains a low cycle, since entering it at one vertex and
+exiting at another towards a high vertex, possibly via a descendant
+leaf, gives two contact parities. Form $K$ from the cells, their path
+edges, $U$ and the cell-to-high edges, omitting all edges within $U$.
+Colour $x_i$ by $i\bmod 2$, alternate down the side trees and use the
+unique parity labels on $U$. This is a proper $2$-colouring of $K$.
+
+\step{Exterior paths}
+Any path with distinct ends in $K$, interior outside $K$ and no edge
+in $K$ has both ends in $U\cup\{l,r\}$. If its parity disagrees with
+the colouring, close it by the internal path constructed above for
+those ends. Its four extra edges are in $K$ and cannot be used by the
+exterior path. The resulting odd cycle is forbidden. Thus all exterior
+paths agree with the colouring.
+
+In a $2$-connected graph this forces bipartiteness. Indeed, an odd
+cycle meeting $K$ at least twice can be split there into edges of $K$
+and exterior paths, whose parities sum to zero modulo two. If it meets
+$K$ only at $z$, join the rest of the cycle to $K-z$ in $G-z$ with
+interior outside both. The two arcs from $z$ give exterior paths of
+opposite parities with the same ends. For a cycle disjoint from $K$,
+use two vertex-disjoint paths to $K$ by Menger's theorem, trimmed at
+both ends, and again use the two arcs. This contradicts $\chi(G)=4$.
+\end{proof}
+
+\begin{corollary}\label{cor:diam}
+Every contracted tree has diameter at most $d=(D+h+1)W$. In particular
+\[
+ |V(G)|\le h+3^h B\sum_{i=0}^{d}B^i .
+\]
+\end{corollary}
+\begin{proof}
+Of the internal nodes of a path at most $D$ are cycles. At most $h$
+further singleton nodes have a monochromatic leaf down a side bridge,
+since these side subtrees are disjoint. The remaining at most $D+h+1$
+runs each have fewer than $W$ nodes. There are at most $d-1$ internal
+nodes. Each node has degree at most $B$ and represents at most $B$
+low vertices. Apply Lemma~\ref{lem:private}.
+\end{proof}
+
+\section{Encoding the branching choices}\label{sec:count}
+
+Root each nontrivial contracted tree $T$ at a leaf. At a node $z$, let $e_z$ be the vertex through which its parent bridge enters, choosing any represented vertex at the root. For each child $w$ fix a low path from $e_z$ to $e_w$ through $z$ and the child bridge. Let $b_z$ be the length of the resulting chosen path from the root entry to $e_z$.
+
+\subsection{Profiles} At $z$ consider contacts from $e_z$ to high vertices that use only low vertices of the descendant subtree, including $z$, before the last step. Let $P_z$ record, for each high vertex, which of the two parities of $b_z$ plus contact length occur, and whether gains at least one or at least two are attainable. There is no direct-edge flag. For a child $w$ we have $P_w\subseteq P_z$. Prepending the chosen path to $e_w$ preserves the parity label and cannot consume any gain edge of the contact below $w$. Thus a root-to-leaf path has at most $4h$ strict profile drops.
+
+A child is \emph{eligible} if it keeps the parent's profile and has at least two descendant leaves. Consider a path from the root to a leaf. At a singleton with two children, call the position \emph{rich} if its off-path child is eligible and the side subtree contains no monochromatic leaf.
+
+\begin{lemma}\label{lem:rich}
+A constant-profile segment contains at most $17$ rich positions.
+\end{lemma}
+\begin{proof}
+
+Suppose $R$ such positions share a profile $P$ along the segment. Let $U$ be the high vertices represented by $P$. At each selected position every flag in $P$ can be realised by going down the side bridge. Indeed, the chosen prefix to the child adds just that one step, accounted for by the coordinate shift. Conversely every high vertex adjacent to that side subtree belongs to $U$. In particular every gain edge is counted on routes visiting all of $U$.
+
+The side subtrees supply either three labels of gain one or two
+of gain two by the side-tree argument of Lemma~\ref{lem:strip}.
+Its only exception was a single leaf, excluded by eligibility.
+Use the selected positions in place of the $18$ intervals. The fixed
+low path between their entries gives the same parity formula with
+coordinates $b_z$. The construction with four retained edges therefore
+works for cycles and paths, including all insertions. A switch at any
+high vertex with both parity flags would give a forbidden odd cycle.
+
+If a cycle node occurs between the first and last selected positions,
+the two arcs across it yield paths of opposite parities to the last
+position. Prepend them to the same contact there. Both flags occur at
+the first position, so can be realised within a selected side subtree,
+a contradiction. Otherwise the intervening nodes are singletons and
+their coordinates differ from their consecutive indices by a constant.
+All contacts of the intervening cells have their flags in the common
+profile, including contacts in unselected cells. Conversely the selected
+side subtrees realise every label of that profile. Uniqueness of parity
+therefore gives a bipartite graph $K$ on this entire strip as before.
+Reserve its first and last selected positions and use the interior
+ones to construct paths for every prescribed pair of boundary vertices.
+The exterior-path argument of Lemma~\ref{lem:strip} gives the same
+contradiction.
+\end{proof}
+
+\subsection{Path codes}
+
+Fix a child order at each node. At a branching node, record the position of a step and its child index if it goes to an ineligible child. There are at most $e=4h+1$ such steps. Each drops a flag or enters a subtree with one leaf, after which there is no further branching.
+
+At a remaining branching step the choice is determined unless at least two children are eligible.
+
+For such a choice among $k$ eligible children write the index within
+their ordered list using $\lceil\log_2 k\rceil$ bits. The decoder knows
+$k$ when it reaches this node. At a cycle node this cost is at most
+the tree degree. At a singleton it is one bit.
+
+Along the path there are at most $h+17(4h+1)$ such singleton choices.
+Indeed the off-path child is eligible. At most $h$ of these disjoint
+subtrees contain a monochromatic leaf, and all other choices occur at
+rich positions on at most $4h+1$ constant-profile segments. Apply
+Lemma~\ref{lem:rich}.
+
+Along a tree path, sum the degrees of all its cycle nodes. Each internal one uses two path edges. Count \emph{all} remaining bridges there by selecting a leaf beyond each. These side trees are disjoint. At most $h$ leaves are monochromatic. Any fixed high pair appears at no more than three distinct internal cycle nodes, and at most three times per node, by the two pairing arguments of Lemma~\ref{lem:cycles}.
+
+The two end nodes have degree at most $B$ each. Hence the sum of the cycle-node degrees on the path is at most
+\[
+          2B+2D+h+9\binom h2.
+\]
+
+Thus a padded bit string of length
+\[
+ L=2B+2D+2h+9\paircount+17(4h+1)
+\]
+suffices for all regular choices. A path ending before a leaf satisfies
+the same bounds by extension. Given its length $m$, the table of
+exceptional step positions and indices, and the padded string, one
+reconstructs its endpoint uniquely. Follow sole children automatically.
+At a branching node consult the exceptional table first, then follow
+the unique eligible child or read the prescribed number of bits.
+Stop after $m$ steps. Singleton trees require only the empty path.
+
+\begin{proof}[Proof of Theorem~\ref{th:bound}]
+There are at most $\binom mj B^j$ exceptional tables of size $j$.
+Summing over $0\le m\le d$ by Corollary~\ref{cor:diam} and using
+$\sum_{m=0}^{d}\binom mj=\binom{d+1}{j+1}$ gives
+\begin{equation}\label{eq:bound}
+ |V(G)|\le h+3^h B\,2^L\sum_{j=0}^{4h+1}
+ \binom{d+1}{j+1} B^j .
+\end{equation}
+
+For $h\ge2$ we have $B,D+h+2\le10h^2\le8^h$, $4h+2\le4^h$ and
+\[
+ \begin{aligned}
+ \log_2(d+1)&\le 3h+21h=24h,\\
+ L&=104h+21\binom h2+17\le 62h^2.
+ \end{aligned}
+\]
+Indeed $18^5<2^{21}$, and $L/h^2$ decreases for $h\ge2$. Bounding the sum by $(4h+2)(d+1)^{4h+2} B^{4h+1}$, the base-two logarithm of the entire second term in~\eqref{eq:bound} is at most
+\[
+ \begin{aligned}
+ 2h+3h+62h^2+2h+5h\cdot24h+\tfrac{27}{2}h^2
+ &\le 199h^2 .
+ \end{aligned}
+\]
+Adding $h$ gives the asserted $2^{200h^2}$ bound.
+
+Corollary~\ref{cor:one} handles $h=1$ and $K_4$. For $N>4$
+we may take $h=|S|\ge1$ and rearrange the bound.
+\end{proof}
+
+\section{Verification and scope}\label{sec:checks}
+The accompanying repository\footnote{\url{https://github.com/swallowwhite87-wq/erdos-1091-chord-bounds}}
+contains the programs and reference counts for this revision. Only the three-high step, Proposition~\ref{prop:three}, uses a computation in its proof.
+The files for that proposition are in
+\texttt{verification/three-high/closure}.
+The script \texttt{runall.py} generates the eleven tables with
+\texttt{generate.py} and the cycle test in \texttt{kernel.c}.
+The files \texttt{glue.py} and \texttt{combine.py} implement the path
+test, colour masks, isomorphism reduction and assembly. The stored
+digests refer to the sorted words before relabelling.
+
+The program \texttt{crosscheck.py} compares all five pattern decisions
+with direct colouring backtracking on the $2{,}506$ distinct complete
+words. It also compares $704$ sampled cycle tests with NetworkX.
+The additional \texttt{audit\_assembly.py} decodes components separately
+and counts induced edges afresh at closure. It agrees with all
+$250{,}595$ cycle tests in Table~\ref{tab:assembly}. It shares the
+generated words and assembly logic, so it cannot detect every possible
+omission in generation or pruning.
+
+For Theorem~\ref{th:wheel}, the existing Lean proof covers odd $n\ge5$.
+It does not cover $n=3$ or the subsequent theorems. Direct enumeration
+and a separate constraint model check $n=3,5,\ldots,15$.
+For each such $n$ the total number of simple cycles is
+$1+3n+16n(n-1)$. Indeed the rim contributes one, each diamond
+contributes three and an unordered pair of diamonds gives four choices
+at each end and two rim arcs.
+
+After the one-high reduction, $3{,}731$ layouts of orders 11 through
+23 agree with Theorem~\ref{th:one}. A separate generation through
+order 17 for two high vertices gives just $J$ among $56{,}492$
+layouts, allowing repeats. The restricted search where the three high
+vertices form a triangle also gives no example through order 17.
+
+For Theorem~\ref{th:bound}, finite tests
+of the routing and path codes are supplementary. The $18$-interval
+test includes $1{,}826$ parity changes and $5{,}645$ boundary pairs.
+The encoding test recovers $99{,}335$ endpoints in $250$ synthetic
+trees. These checks do not establish the structural reductions.
+
+\subsection*{Contributions}
+Pengxiang Bai set the research questions, requested the checks and
+maintains the repository. GPT, an AI system, developed the construction
+and arguments, implemented the checks and drafted the manuscript.
+The mathematical arguments and computational reduction remain subject
+to independent review.
+
 \begin{thebibliography}{9}
-\setlength{\itemsep}{3pt}
-\bibitem{A} B. Alexeev, M. Putterman, M. Sawhney, M. Sellke and G. Valiant.
-\emph{Short proofs in combinatorics, probability and number theory II}. \ai{2604.06609} (2026).
+
 \bibitem{B} P. Aboulker, N. Brettell, F. Havet, D. Marx and N. Trotignon.
 \emph{Colouring graphs with constraints on connectivity}. \ai{1505.01616} (2015).
-\bibitem{C} X. Chen and B. Ning.
-\emph{Cycle lengths and chords under chromatic and degree constraints}. \ai{2607.15501} (2026).
+
+\bibitem{alex} B. Alexeev, M. Putterman, M. Sawhney, M. Sellke and G. Valiant.
+\emph{Short proofs in combinatorics, probability and number theory II}.
+\href{https://arxiv.org/abs/2604.06609}{arXiv:2604.06609} (2026).
+\bibitem{chen} X. Chen and B. Ning.
+\emph{Cycle lengths and chords under chromatic and degree constraints}.
+\href{https://arxiv.org/abs/2607.15501}{arXiv:2607.15501} (2026).
+
+\bibitem{farzad} B. Farzad and M. Molloy.
+\emph{On the edge-density of 4-critical graphs}.
+\href{https://www.cs.toronto.edu/~molloy/webpapers/gallai.pdf}{Theorem 1.4}.
+
+\bibitem{gallai} T. Gallai. \emph{Kritische Graphen. I.}
+Magyar Tud. Akad. Mat. Kutat\'o Int. K\"ozl. \textbf{8} (1963), 165--192.
+
 \end{thebibliography}
-\endgroup
 \end{document}

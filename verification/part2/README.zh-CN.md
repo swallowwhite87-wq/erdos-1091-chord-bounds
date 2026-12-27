@@ -6,7 +6,7 @@
 
 [合并论文](../../paper/OddCycles.pdf) · [第二部分中文证明](../../docs/classification.zh-CN.md) · [English](README.md)
 
-第二部分的 Lean 形式化计划在后续版本补充。以下记录用于复现计算。
+现有 Lean 证明仅覆盖构造中外圈长度至少为 5 的情形。以下记录用于复现计算。
 
 ## 一个能做到 3 的小图
 
@@ -57,7 +57,7 @@ python verify_small.py
 python search.py --cap 1 6
 python search.py --cap 2 8
 python search.py --cap 5 9
-python search.py --cap 3 7 8 9 10 11
+python search.py --cap 3 7 10 11
 python cycle_trees.py --max-order 23
 ~~~
 

@@ -1,0 +1,14 @@
+vertices 4 layouts 0 survivors 0
+vertices 5 layouts 0 survivors 0
+vertices 6 layouts 0 survivors 0
+vertices 7 layouts 2 survivors 0
+vertices 8 layouts 0 survivors 0
+vertices 9 layouts 15 survivors 0
+vertices 10 layouts 35 survivors 0
+vertices 11 layouts 164 survivors 0
+vertices 12 layouts 518 survivors 0
+vertices 13 layouts 2012 survivors 0
+vertices 14 layouts 6723 survivors 0
+vertices 15 layouts 25143 survivors 0
+vertices 16 layouts 86360 survivors 0
+vertices 17 layouts 320961 survivors 0

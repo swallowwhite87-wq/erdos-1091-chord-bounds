@@ -1,0 +1,2 @@
+Distinct component words, all five colouring modes checked: 2506
+NetworkX cycle-count samples agreeing with C (pass, reject): [390, 314]

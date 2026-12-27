@@ -1,69 +1,52 @@
-# Four-critical graphs with at most four chords in every odd cycle
+# Chords of odd cycles in 4-critical graphs with few high vertices
 
-[中文说明](README.zh-CN.md) · [Combined paper · PDF](paper/OddCycles.pdf) · [Part I · Lean proof](Wheel1091.lean) · [Reproduce the checks](verification/README.md)
+[Manuscript (PDF)](paper/OddCycles.pdf) · [LaTeX](paper/OddCycles.tex) · [中文说明](README.zh-CN.md) · [Reproduction guide](verification/README.md)
 
-**Pengxiang Bai + GPT**
+Pengxiang Bai + GPT · Research draft · 28 December 2026
 
-Research draft for review · 27 December 2026
+How few chords can one force on odd cycles of a large 4-critical graph? Let $M(G)$ be the maximum number of chords on an odd cycle and let $S$ be the vertices of degree at least four.
 
-| Part | Result | Verification |
+**Four is sharp for families of unbounded order with bounded $|S|$.** Replacing each spoke of an odd wheel by a diamond followed by an edge gives $M(G)=4$ with just one high vertex. Conversely, if $|S|\le h$ and $M(G)\le 3$, the draft gives $|V(G)|\le 2^{200h^2}$ for every integer $h\ge1$.
+
+The arguments leave open whether $M(G)\le3$ is possible at arbitrarily large orders when the number of high vertices may grow.
+
+## Results and dependencies
+
+| Result | Statement | Where to check |
 | --- | --- | --- |
-| I · pp. 1–2 | A family with at most four chords on odd cycles | [Lean 4.28.0](Wheel1091.lean), rim length $n\ge5$ odd |
-| II · pp. 3–5 | A lower bound and equality classification with at most one high vertex | Mathematical proof and [finite checks](verification/part2/README.md). **Lean formalisation is planned for a future update.** |
+| 1.1 | For every odd rim $n\ge3$, the expansion has $4n+1$ vertices and $7n$ edges. The maxima are four on odd cycles and five on all cycles. | §2, [enumeration](verification/results/enumeration.txt), [Z3](verification/results/solver.txt) |
+| 1.2 | With at most one high vertex and order at least 11, $M(G)\ge4$. Exactly those expansions attain equality. | §§3–4, [cycle trees](verification/part2/README.md) |
+| 1.3 | With at most three high vertices, the only examples with $M(G)\le3$ are $K_4$, the pentagonal wheel and one eight-vertex graph $J$. | §§3–6, [two high vertices](verification/two-high-sharp/), [three high vertices](verification/three-high/closure/) |
+| 1.4 | The explicit order bound for each fixed $h$ implies $|S|\ge\sqrt{(\log_2 N)/200}$ for $N>4$ and $M(G)\le3$. | §§3, 7–9, [local tests](verification/fixed-high/) |
 
-## Part I · Diamond expansions
+The two graphs drawn in Figure 1 of the article are cycles in the same expansion. Changing the rim arc from one edge to the complementary path adds one chord and reverses parity.
 
-Start with an odd wheel and replace every spoke by a diamond and a single edge. The resulting graphs are arbitrarily large, require four colours, and become 3-colourable after deleting any edge. The maximum number of chords on a cycle depends on its parity.
+**Only the exclusion of exactly three high vertices in Theorem 1.3 relies on computation.** The eleven generation tables reach closure. The largest stopping layer is 46, a generation weight. The [assembly log](verification/three-high/closure/results.txt) records all four cases. A second decoder and cycle search agree on [all 250,595 assembly tests](verification/three-high/closure/assembly.txt). They use the same candidate tables and assembly logic. Theorem 1.4 uses neither the computer-assisted exclusion nor the two-high classification.
 
-| For every odd rim length $n \ge 5$ | Maximum number of chords | Length of a witness |
-| --- | ---: | ---: |
-| Odd cycles | **4** | $9$ |
-| All cycles | **5** | $n+7$ (even) |
+The existing [Lean proof](Wheel1091.lean) covers the construction for odd $n\ge5$ only. The triangular rim and all later results have no Lean formalisation in this release.
 
-![Two cycles in the same graph with rim length five. The nine-cycle on the left has four dashed chords. The twelve-cycle on the right has five.](figures/extremal-cycles.png)
+## Reproduce
 
-The two cycles use the same paths through the diamonds. Taking the long way around the rim adds one chord, the unused edge joining the two ends of the rim path. Reaching five chords forces this choice and gives even length.
-
-### Construction and scope
-
-Take a cycle on $x_0,\ldots,x_{n-1}$ and a hub $v$. At each index $i$, introduce fresh vertices $a_i,b_i,y_i$ and add the edges
-
-$$
-va_i,\quad vb_i,\quad a_i b_i,\quad a_i y_i,\quad b_i y_i,\quad y_i x_i.
-$$
-
-The graph has $4n+1$ vertices, $7n$ edges and no $K_4$. Every proper subgraph is 2-degenerate. The two maxima above are exact **within this family**.
-
-[Alexeev et al., Theorem 4.1](https://arxiv.org/abs/2604.06609) already answered the second part of [Erdős Problem #1091](https://www.erdosproblems.com/1091) negatively, with a uniform bound of 10. Our family gives $g_4(8s+5)\le 4$ for $s\ge 2$ in the notation of [Chen and Ning](https://arxiv.org/abs/2607.15501). The two constructions have different orders. We make no claim about the optimal constant across all families.
-
-## Part II · When four chords are unavoidable
-
-Call a vertex *high* if its degree is at least four. Let $M(G)$ be the maximum number of chords on any odd cycle of $G$.
-
-**Theorem 2.** If $G$ is 4-critical, has at least 11 vertices and has at most one high vertex, then $M(G)\ge4$. Equality holds precisely for the diamond expansions of odd wheels from Part I, now also allowing the triangular rim ($n=3$). Thus the equality graphs have order $4n+1$ and are unique up to isomorphism at each admissible order.
-
-The proof deletes the hub and reduces the remaining graph to a tree of odd cycles. Two leaves force four chords. Equality forces a star with a triangle at each leaf and a bridge at every vertex of the central cycle.
-
-An arbitrarily large family with at most three chords per odd cycle would therefore need at least two high vertices in every member of order 11 or more. The general case is unresolved in this paper.
-
-[Classification proof in Chinese](docs/classification.zh-CN.md) · [Computational evidence](verification/part2/README.md) · [Additional local obstruction in Chinese](docs/obstruction.zh-CN.md)
-
-## Verify locally
-
-Install the version in [lean-toolchain](lean-toolchain). From the repository root, run the following with Python 3.12 and Lean available on your path.
+Use Python 3.12 with assertions enabled. A C compiler is needed for the closure calculation. On Windows use Zig or MinGW GCC. See the [guide](verification/README.md) for individual checks, reference counts and the optional replay of the original formal proof.
 
 ~~~sh
-python verification/verify_lean.py
+python -m pip install -r verification/requirements.txt
+python -B verification/check.py all
 ~~~
 
-For **Part I only**, the script compiles a fresh copy, checks the reported axioms and runs `leanchecker --fresh`. The [verification guide](verification/README.md) also covers a Python-only enumeration and a separate Z3 search. For Part II, see the [reproduction commands](verification/part2/README.md). The [workflow](.github/workflows/verify.yml) checks both parts in separately labelled jobs.
+To rebuild the paper, run the following inside the repository.
 
-## Review and attribution
+~~~sh
+cd paper
+pdflatex -halt-on-error OddCycles.tex
+pdflatex -halt-on-error OddCycles.tex
+pdflatex -halt-on-error OddCycles.tex
+~~~
 
-The [manuscript](paper/OddCycles.tex) is a working draft. No priority or global optimality claim is made. References to earlier constructions, especially in the literature on wheel morasses and chord bounds, are welcome in Issues. See [related work](docs/related-work.md) for the precise comparison.
+## Context and attribution
 
-Pengxiang Bai set the goal of improving a bound, asked whether three chords suffice, requested the formal and computational checks and maintains this repository. GPT, an AI system, proposed the construction, developed the arguments, produced the Lean and Python code and drafted the note. The checks use different methods. Independent human review is still welcome.
+[Alexeev et al., Theorem 4.1](https://arxiv.org/pdf/2604.06609#page=15) answered the growth question in [Erdős Problem 1091](https://www.erdosproblems.com/1091) with a uniform bound of ten on all cycles. The expansions here have different orders. In the notation of [Chen and Ning](https://arxiv.org/abs/2607.15501), they give $g_4(8s+5)\le4$ for $s\ge1$. See [related work](docs/related-work.md) for the distinction between restricted and unrestricted bounds.
 
-**Repository maintainer** · Pengxiang Bai  
-**Citation** · [Draft and software metadata](CITATION.cff)  
-**Licensing** · [Apache-2.0](LICENSE) for code and Lean proofs · [CC BY 4.0](paper/CC-BY-4.0.txt) for the paper and figures. See [scope and attribution](LICENSING.md).
+This draft consolidates the [earlier two-part version](https://github.com/swallowwhite87-wq/erdos-1091-chord-bounds/tree/7f85df73399caa66c27d2ae44422ca98377cda01) and subsequent arguments. Pengxiang Bai posed the research questions, requested verification and maintains the repository. GPT, an AI system, developed the construction and arguments, implemented the checks and drafted the manuscript. The work awaits independent review. No claim of priority or unrestricted optimality is made.
+
+[Citation metadata](CITATION.cff) · [Licence scope](LICENSING.md) · [Apache-2.0 for code](LICENSE) · [CC BY 4.0 for mathematical text and figures](paper/CC-BY-4.0.txt)

@@ -1,4 +1,5 @@
 NetworkX 3.7 Z3 5.5.0
+n=3: 13 vertices, 21 edges, 3-color UNSAT, all 21 edge deletions SAT, >=5 SAT, odd >=4 SAT, >=6 UNSAT, odd >=5 UNSAT
 n=5: 21 vertices, 35 edges, 3-color UNSAT, all 35 edge deletions SAT, >=5 SAT, odd >=4 SAT, >=6 UNSAT, odd >=5 UNSAT
 n=7: 29 vertices, 49 edges, 3-color UNSAT, all 49 edge deletions SAT, >=5 SAT, odd >=4 SAT, >=6 UNSAT, odd >=5 UNSAT
 n=9: 37 vertices, 63 edges, 3-color UNSAT, all 63 edge deletions SAT, >=5 SAT, odd >=4 SAT, >=6 UNSAT, odd >=5 UNSAT

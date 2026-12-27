@@ -8,8 +8,8 @@ from collections import Counter
 
 
 def build(n):
-    if n < 5 or n % 2 == 0:
-        raise ValueError("Expected an odd integer >= 5")
+    if n < 3 or n % 2 == 0:
+        raise ValueError("Expected an odd integer >= 3")
     adj = {v: set() for v in ["v"] + [f"{t}{i}" for i in range(n) for t in "xyab"]}
     for i in range(n):
         x, y, a, b = (t + str(i) for t in "xyab")

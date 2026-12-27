@@ -12,8 +12,8 @@ import z3 as z
 
 
 def graph(n):
-    if n < 5 or n % 2 != 1:
-        raise ValueError("Odd rim >= 5 required")
+    if n < 3 or n % 2 != 1:
+        raise ValueError("Odd rim >= 3 required")
     # Build from an ordinary wheel and copies of K4 by Hajós joins.
     g = nx.wheel_graph(n + 1)
     for i in range(1, n + 1):
